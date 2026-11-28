@@ -1,0 +1,895 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find the right tutor for your learning goals on FASTutor.">
+  <title>Find Tutors | FASTutor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --ft-navy: #0f172a;
+      --ft-teal: #0d9488;
+      --ft-teal-dark: #0f766e;
+      --ft-gold: #d97706;
+      --ft-bg: #f8fafc;
+      --ft-muted: #64748b;
+      --ft-border: #e2e8f0;
+      --ft-shadow: 0 8px 24px rgba(15,23,42,.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ft-bg);
+      color: var(--ft-navy);
+      font-family: Inter, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .ft-header {
+      background: white;
+      border-bottom: 1px solid var(--ft-border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .ft-header-inner {
+      max-width: 1180px;
+      min-height: 76px;
+      padding: 12px 24px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .ft-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: max-content;
+    }
+
+    .ft-crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--ft-navy);
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+
+    .ft-brand-name {
+      font: 800 19px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -.5px;
+    }
+
+    .ft-verified {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 3px 7px;
+      border-radius: 20px;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-size: 9px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .ft-tagline {
+      color: var(--ft-muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .ft-nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .ft-nav a {
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ft-nav a.active,
+    .ft-nav a:hover {
+      color: var(--ft-teal-dark);
+    }
+
+    .ft-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ft-login {
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+    }
+
+    .ft-primary {
+      border: 0;
+      border-radius: 9px;
+      background: var(--ft-teal);
+      color: white;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .ft-primary:hover {
+      background: var(--ft-teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .ft-menu {
+      display: none;
+      border: 1px solid var(--ft-border);
+      background: white;
+      border-radius: 9px;
+      padding: 9px;
+      cursor: pointer;
+    }
+
+    .ft-mobile-nav {
+      display: none;
+      padding: 8px 24px 18px;
+      border-top: 1px solid var(--ft-border);
+      background: white;
+    }
+
+    .ft-mobile-nav a {
+      display: block;
+      padding: 11px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .ft-mobile-nav.open { display: block; }
+
+    .ft-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 42px 24px 56px;
+      min-height: calc(100vh - 170px);
+    }
+
+    .ft-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .ft-heading h1 {
+      margin: 0;
+      font: 800 clamp(30px, 4vw, 40px) 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -1.4px;
+      color: var(--ft-navy);
+    }
+
+    .ft-heading p {
+      margin: 9px 0 0;
+      color: var(--ft-muted);
+      font-size: 14px;
+    }
+
+    .ft-search-wrap {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      position: relative;
+    }
+
+    .ft-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 6px 7px 6px 16px;
+      box-shadow: 0 4px 14px rgba(15,23,42,.04);
+    }
+
+    .ft-search > i {
+      color: #64748b;
+      width: 19px;
+    }
+
+    .ft-search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      color: var(--ft-navy);
+      padding: 10px 0;
+      font-size: 14px;
+      background: transparent;
+    }
+
+    .ft-search input::placeholder { color: #94a3b8; }
+
+    .ft-search button {
+      display: grid;
+      place-items: center;
+      min-width: 48px;
+      height: 43px;
+      border-radius: 9px;
+    }
+
+    .ft-content {
+      display: grid;
+      grid-template-columns: 260px minmax(0,1fr);
+      align-items: start;
+      gap: 27px;
+    }
+
+    .ft-filters {
+      background: white;
+      border: 1px solid var(--ft-border);
+      border-radius: 15px;
+      padding: 22px 20px;
+      box-shadow: var(--ft-shadow);
+    }
+
+    .ft-filters h2 {
+      font: 800 23px 'Plus Jakarta Sans', sans-serif;
+      margin: 0 0 20px;
+      padding-bottom: 13px;
+      border-bottom: 2px solid var(--ft-teal);
+    }
+
+    .ft-field { margin-bottom: 17px; }
+
+    .ft-field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ft-field select {
+      width: 100%;
+      height: 45px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      outline: none;
+      color: #334155;
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .ft-field select:focus,
+    .ft-search:focus-within {
+      border-color: var(--ft-teal);
+      box-shadow: 0 0 0 3px rgba(13,148,136,.1);
+    }
+
+    .ft-apply {
+      width: 100%;
+      padding: 12px;
+      margin-top: 1px;
+    }
+
+    .ft-results { display: grid; gap: 17px; }
+
+    .ft-results-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 2px 1px;
+    }
+
+    .ft-results-top h2 {
+      font: 700 17px 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+    }
+
+    .ft-count {
+      color: var(--ft-muted);
+      font-size: 12px;
+    }
+
+    .ft-card {
+      display: grid;
+      grid-template-columns: 130px minmax(0,1fr);
+      align-items: center;
+      gap: 23px;
+      background: white;
+      border: 1px solid var(--ft-border);
+      border-radius: 15px;
+      padding: 23px 25px;
+      box-shadow: var(--ft-shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .ft-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15,23,42,.09);
+    }
+
+    .ft-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .ft-avatar svg {
+      width: 61px;
+      height: 61px;
+      stroke-width: 1.25;
+    }
+
+    .ft-info { min-width: 0; }
+
+    .ft-info h3 {
+      margin: 0 0 4px;
+      font: 800 20px 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .ft-subject {
+      margin: 0 0 10px;
+      color: #334155;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .ft-rating {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: #475569;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .ft-rating i {
+      width: 19px;
+      height: 19px;
+      color: var(--ft-gold);
+      fill: #fbbf24;
+      stroke: var(--ft-gold);
+    }
+
+    .ft-reviews {
+      color: var(--ft-muted);
+      font-size: 12px;
+    }
+
+    .ft-price {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 13px;
+    }
+
+    .ft-price span {
+      color: var(--ft-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .ft-view {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--ft-teal);
+      color: var(--ft-teal-dark);
+      border-radius: 9px;
+      padding: 9px 17px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .ft-view:hover {
+      background: var(--ft-teal);
+      color: white;
+    }
+
+    .ft-empty {
+      display: none;
+      text-align: center;
+      background: white;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 38px 20px;
+      color: var(--ft-muted);
+    }
+
+    .ft-empty i {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 10px;
+    }
+
+    .ft-footer {
+      border-top: 1px solid var(--ft-border);
+      background: white;
+    }
+
+    .ft-footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      color: #334155;
+      font: 700 17px 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .ft-footer-divider {
+      height: 30px;
+      width: 2px;
+      background: var(--ft-teal);
+    }
+
+    @media (max-width: 850px) {
+      .ft-nav, .ft-nav-actions { display: none; }
+      .ft-menu { display: inline-grid; place-items: center; }
+
+      .ft-content {
+        grid-template-columns: 225px minmax(0,1fr);
+        gap: 17px;
+      }
+
+      .ft-card {
+        grid-template-columns: 95px minmax(0,1fr);
+        gap: 16px;
+        padding: 19px;
+      }
+
+      .ft-avatar {
+        width: 88px;
+        height: 88px;
+      }
+
+      .ft-avatar svg {
+        width: 49px;
+        height: 49px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .ft-header-inner {
+        min-height: 67px;
+        padding: 10px 17px;
+      }
+
+      .ft-brand-name { font-size: 17px; }
+
+      .ft-crest {
+        width: 38px;
+        height: 38px;
+      }
+
+      .ft-main { padding: 30px 16px 40px; }
+      .ft-heading { margin-bottom: 21px; }
+      .ft-heading h1 { font-size: 31px; }
+
+      .ft-heading p {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .ft-search-wrap { margin-bottom: 21px; }
+      .ft-search { padding-left: 12px; }
+      .ft-search input { font-size: 12px; }
+
+      .ft-content {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .ft-filters { padding: 17px; }
+
+      .ft-filters h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+
+      .ft-filter-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 12px;
+      }
+
+      .ft-field { margin-bottom: 13px; }
+      .ft-apply { margin-top: 2px; }
+
+      .ft-results-top { margin-bottom: 0; }
+      .ft-results-top h2 { font-size: 16px; }
+
+      .ft-card {
+        grid-template-columns: 82px minmax(0,1fr);
+        gap: 14px;
+        padding: 16px 14px;
+        border-radius: 13px;
+      }
+
+      .ft-avatar {
+        width: 76px;
+        height: 76px;
+      }
+
+      .ft-avatar svg {
+        width: 43px;
+        height: 43px;
+      }
+
+      .ft-info h3 { font-size: 16px; }
+
+      .ft-subject {
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      .ft-rating {
+        font-size: 12px;
+        gap: 4px;
+        margin-bottom: 7px;
+      }
+
+      .ft-reviews { font-size: 11px; }
+
+      .ft-price {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+
+      .ft-view {
+        padding: 8px 13px;
+        font-size: 12px;
+      }
+
+      .ft-footer-inner {
+        padding: 18px 12px;
+        gap: 12px;
+        font-size: 13px;
+      }
+
+      .ft-footer-divider { height: 25px; }
+    }
+
+    @media (max-width: 360px) {
+      .ft-filter-grid { grid-template-columns: 1fr; }
+
+      .ft-card {
+        grid-template-columns: 66px minmax(0,1fr);
+        gap: 11px;
+        padding: 13px 10px;
+      }
+
+      .ft-avatar {
+        width: 62px;
+        height: 62px;
+      }
+
+      .ft-avatar svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .ft-info h3 { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="ft-header">
+    <div class="ft-header-inner">
+
+      <a class="ft-brand" href="../index.html" aria-label="FASTutor home">
+        <span class="ft-crest">
+          <i data-lucide="graduation-cap"></i>
+        </span>
+
+        <span>
+          <span class="ft-brand-name">Tutor Finder</span>
+          <span class="ft-verified">VERIFIED</span>
+          <span class="ft-tagline">Learn with the right guide</span>
+        </span>
+      </a>
+
+      <nav class="ft-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a class="active" href="find-tutor.html">Find Tutor</a>
+        <a href="become-tutor.html">Become a Tutor</a>
+      </nav>
+
+      <div class="ft-nav-actions">
+        <a class="ft-login" href="#login">Log in</a>
+        <a class="ft-primary" href="#get-started">Get Started</a>
+      </div>
+
+      <button class="ft-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+
+    <nav class="ft-mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="../index.html">Home</a>
+      <a href="find-tutor.html">Find Tutor</a>
+      <a href="become-tutor.html">Become a Tutor</a>
+      <a href="#login">Log in</a>
+      <a href="#get-started">Get Started</a>
+    </nav>
+  </header>
+
+  <main class="ft-main">
+
+    <section class="ft-heading">
+      <h1>Find a Tutor</h1>
+      <p>Discover the right tutor to help you reach your learning goals.</p>
+    </section>
+
+    <form class="ft-search-wrap" id="searchForm" role="search">
+      <div class="ft-search">
+        <i data-lucide="search" aria-hidden="true"></i>
+
+        <input
+          id="tutorSearch"
+          type="search"
+          placeholder="Search by Subject or Tutor"
+          aria-label="Search by subject or tutor"
+        >
+
+        <button class="ft-primary" type="submit" aria-label="Search tutors">
+          <i data-lucide="search"></i>
+        </button>
+      </div>
+    </form>
+
+    <div class="ft-content">
+
+      <aside class="ft-filters" aria-labelledby="filtersTitle">
+        <h2 id="filtersTitle">Filters</h2>
+
+        <div class="ft-filter-grid">
+
+          <div class="ft-field">
+            <label for="subjectFilter">Subject</label>
+            <select id="subjectFilter">
+              <option value="all">All Subjects</option>
+              <option value="math">Math</option>
+              <option value="physics">Physics</option>
+              <option value="programming">Programming</option>
+              <option value="chemistry">Chemistry</option>
+            </select>
+          </div>
+
+          <div class="ft-field">
+            <label for="gradeFilter">Grade</label>
+            <select id="gradeFilter">
+              <option value="all">All Grades</option>
+              <option value="school">School</option>
+              <option value="college">College</option>
+              <option value="university">University</option>
+            </select>
+          </div>
+
+          <div class="ft-field">
+            <label for="priceFilter">Price Range</label>
+            <select id="priceFilter">
+              <option value="any">Any</option>
+              <option value="under16">Under $16/hr</option>
+              <option value="16to20">$16–$20/hr</option>
+              <option value="over20">Over $20/hr</option>
+            </select>
+          </div>
+
+          <div class="ft-field">
+            <label for="ratingFilter">Rating</label>
+            <select id="ratingFilter">
+              <option value="any">Any</option>
+              <option value="4.5">4.5 and above</option>
+              <option value="4.7">4.7 and above</option>
+              <option value="4.8">4.8 and above</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button class="ft-primary ft-apply" id="applyFilters" type="button">
+          Apply Filters
+        </button>
+      </aside>
+
+      <section class="ft-results" aria-label="Tutor results">
+
+        <div class="ft-results-top">
+          <h2>Available Tutors</h2>
+          <span class="ft-count" id="resultCount">2 tutors found</span>
+        </div>
+
+        <article
+          class="ft-card"
+          data-name="ayesha khan"
+          data-subject="math"
+          data-price="15"
+          data-rating="4.8"
+          data-grade="university"
+        >
+          <div class="ft-avatar" aria-label="Tutor profile placeholder">
+            <i data-lucide="user-round"></i>
+          </div>
+
+          <div class="ft-info">
+            <h3>Ayesha Khan</h3>
+            <p class="ft-subject">Math</p>
+
+            <div class="ft-rating">
+              <i data-lucide="star"></i>
+              <strong>4.8</strong>
+              <span class="ft-reviews">(120 reviews)</span>
+            </div>
+
+            <p class="ft-price">$15<span> /hr</span></p>
+
+            <a class="ft-view" href="tutor-profile.html">View Profile</a>
+          </div>
+        </article>
+
+        <article
+          class="ft-card"
+          data-name="ali raza"
+          data-subject="physics"
+          data-price="18"
+          data-rating="4.7"
+          data-grade="university"
+        >
+          <div class="ft-avatar" aria-label="Tutor profile placeholder">
+            <i data-lucide="user-round"></i>
+          </div>
+
+          <div class="ft-info">
+            <h3>Ali Raza</h3>
+            <p class="ft-subject">Physics</p>
+
+            <div class="ft-rating">
+              <i data-lucide="star"></i>
+              <strong>4.7</strong>
+              <span class="ft-reviews">(98 reviews)</span>
+            </div>
+
+            <p class="ft-price">$18<span> /hr</span></p>
+
+            <a class="ft-view" href="tutor-profile.html">View Profile</a>
+          </div>
+        </article>
+
+        <div class="ft-empty" id="emptyState">
+          <i data-lucide="search-x"></i>
+          <div><strong>No tutors found</strong></div>
+          <p>Try changing your search or filters.</p>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="ft-footer">
+    <div class="ft-footer-inner">
+      <span>Tutor Finder</span>
+      <span class="ft-footer-divider" aria-hidden="true"></span>
+      <span>Help. Learn. Grow.</span>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('tutorSearch');
+    const cards = [...document.querySelectorAll('.ft-card')];
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function filterTutors() {
+      const query = searchInput.value.trim().toLowerCase();
+      const subject = document.getElementById('subjectFilter').value;
+      const grade = document.getElementById('gradeFilter').value;
+      const price = document.getElementById('priceFilter').value;
+      const rating = document.getElementById('ratingFilter').value;
+
+      let visible = 0;
+
+      cards.forEach(card => {
+        const matchesSearch =
+          !query ||
+          card.dataset.name.includes(query) ||
+          card.dataset.subject.includes(query);
+
+        const matchesSubject =
+          subject === 'all' || card.dataset.subject === subject;
+
+        const matchesGrade =
+          grade === 'all' || card.dataset.grade === grade;
+
+        const amount = Number(card.dataset.price);
+
+        const matchesPrice =
+          price === 'any' ||
+          (price === 'under16' && amount < 16) ||
+          (price === '16to20' && amount >= 16 && amount <= 20) ||
+          (price === 'over20' && amount > 20);
+
+        const matchesRating =
+          rating === 'any' ||
+          Number(card.dataset.rating) >= Number(rating);
+
+        const show =
+          matchesSearch &&
+          matchesSubject &&
+          matchesGrade &&
+          matchesPrice &&
+          matchesRating;
+
+        card.hidden = !show;
+
+        if (show) visible++;
+      });
+
+      resultCount.textContent =
+        `${visible} ${visible === 1 ? 'tutor' : 'tutors'} found`;
+
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+
+    document.getElementById('searchForm').addEventListener('submit', event => {
+      event.preventDefault();
+      filterTutors();
+    });
+
+    document.getElementById('applyFilters').addEventListener('click', filterTutors);
+
+    searchInput.addEventListener('input', filterTutors);
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      const nav = document.getElementById('mobileNav');
+      const button = document.getElementById('menuToggle');
+
+      nav.classList.toggle('open');
+
+      button.setAttribute(
+        'aria-expanded',
+        nav.classList.contains('open')
+      );
+    });
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+
+</body>
+</html>
