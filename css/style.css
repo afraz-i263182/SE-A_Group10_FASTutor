@@ -496,7 +496,7 @@ ul {
   gap: 0.25rem;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1320px) {
   .main-nav {
     display: flex;
   }
@@ -677,7 +677,7 @@ ul {
   color: var(--color-primary);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1320px) {
   .mobile-menu-btn {
     display: none;
   }

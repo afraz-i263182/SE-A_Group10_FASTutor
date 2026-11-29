@@ -85,7 +85,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
- 
   const normalizeSearchText = (value) =>
     String(value || "")
       .toLowerCase()
@@ -95,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .trim()
       .replace(/\s+/g, " ");
 
+  const applyTutorFilters = ({ scrollToResults = false } = {}) => {
     const normalizedQuery = normalizeSearchText(filterState.query);
     const queryTokens = normalizedQuery ? normalizedQuery.split(" ") : [];
     const selectedCampus = filterState.campus;
@@ -102,17 +102,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tutorCards.forEach((card) => {
       const cardCampus = (card.dataset.campus || "").toLowerCase();
-
       const searchableText = normalizeSearchText(
         `${card.dataset.courses || ""} ${card.textContent}`
       );
-
       const compactSearchableText = searchableText.replace(/\s/g, "");
-
       const matchesCampus =
         selectedCampus === "all" ||
         cardCampus === selectedCampus.toLowerCase();
-
       const matchesQuery =
         queryTokens.length === 0 ||
         queryTokens.every(
@@ -120,22 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
             searchableText.includes(token) ||
             compactSearchableText.includes(token)
         );
-
-      const isVisible = matchesCampus && matchesQuery;
-
-
-    tutorCards.forEach((card) => {
-      const cardCampus = (card.dataset.campus || "").toLowerCase();
-      const cardCourses = (card.dataset.courses || "").toLowerCase();
-      const cardText = card.textContent.toLowerCase();
-
-      const matchesCampus =
-        selectedCampus === "all" || cardCampus === selectedCampus.toLowerCase();
-      const matchesQuery =
-        !normalizedQuery ||
-        cardCourses.includes(normalizedQuery) ||
-        cardText.includes(normalizedQuery);
-
       const isVisible = matchesCampus && matchesQuery;
       card.hidden = !isVisible;
       if (isVisible) visibleCount += 1;
