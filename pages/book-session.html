@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Tutoring Session | FASTutor</title>
+  <meta
+    name="description"
+    content="Browse verified FAST-NUCES senior tutors by course and rating, calculate session fees with promo code FAST10, and book your 1-on-1 session."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=arrow_forward,calendar_today,check_circle,close,error,local_offer,logout,menu,person_search,schedule,school,search,star,verified&display=block"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/book-session.css" />
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand-link" href="../index.html" aria-label="FASTutor home">
+          <div class="brand-crest">
+            <span class="material-symbols-outlined brand-crest-icon">school</span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-name">FASTutor</span>
+              <span class="badge-verified-pill">Verified</span>
+            </div>
+            <span class="brand-subtitle">FAST-NUCES Peer Mentorship</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a class="nav-link is-active" aria-current="page" href="./book-session.html">Find Tutors</a>
+          <a class="nav-link nav-link--rush" href="../index.html#exam-rush">
+            <span>Exam Rush</span>
+            <span class="ping-indicator" aria-hidden="true">
+              <span class="ping-ring"></span>
+              <span class="ping-dot"></span>
+            </span>
+          </a>
+          <a class="nav-link" href="./study-tips.html">Study Tips</a>
+          <a class="nav-link" href="../index.html?modal=apply">Become a Tutor</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <!-- Logged-out Navbar Actions -->
+        <div class="header-actions" id="nav-guest-actions">
+          <a class="btn-ghost-nav" href="./auth.html?tab=student-login">Log in</a>
+          <a class="btn btn-primary btn-sm" href="./auth.html?tab=signup">Get Started</a>
+        </div>
+
+        <!-- Logged-in Navbar Session Controls -->
+        <div class="nav-session-bar" id="nav-user-actions" hidden>
+          <div class="nav-user-pill" title="Signed-in FASTutor profile">
+            <span class="nav-user-avatar" id="nav-user-avatar" aria-hidden="true">F</span>
+            <span class="nav-user-name" id="nav-user-name">Student</span>
+            <span class="nav-role-badge" id="nav-user-role">Student</span>
+          </div>
+          <button class="btn btn-secondary btn-xs" id="nav-logout-btn" type="button">
+            <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </button>
+        </div>
+
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link is-active" href="./book-session.html">Find Tutors</a>
+        <a class="mobile-nav-link mobile-nav-link--rush" href="../index.html#exam-rush">
+          <span>Exam Rush</span>
+          <span class="ping-indicator" aria-hidden="true">
+            <span class="ping-ring"></span>
+            <span class="ping-dot"></span>
+          </span>
+        </a>
+        <a class="mobile-nav-link" href="./study-tips.html">Study Tips</a>
+        <a class="mobile-nav-link" href="../index.html?modal=apply">Become a Tutor</a>
+
+        <div class="mobile-nav-actions" id="mobile-guest-actions">
+          <a class="btn btn-secondary btn-full" href="./auth.html?tab=student-login">Log in</a>
+          <a class="btn btn-primary btn-full" href="./auth.html?tab=signup">Get Started</a>
+        </div>
+
+        <div class="mobile-nav-actions" id="mobile-user-actions" hidden>
+          <div class="mobile-session-card">
+            <div>
+              <div class="mobile-session-name" id="mobile-user-name">Student</div>
+              <div class="mobile-session-role" id="mobile-user-role">Verified Student</div>
+            </div>
+            <button class="btn btn-secondary btn-xs" id="mobile-logout-btn" type="button">
+              <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="book-main">
+    <section class="book-hero">
+      <div class="container book-hero-inner">
+        <div>
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span class="eyebrow-text">1-on-1 Verified Mentorship</span>
+          </span>
+          <h1 class="book-hero-title">Book a session with a <span>senior FASTian.</span></h1>
+          <p class="book-hero-lead">
+            Filter Flex-verified mentors by course or keyword, pick your preferred date and time, and lock in your session before labs, sessionals, or finals.
+          </p>
+        </div>
+
+        <div class="promo-highlight-pill">
+          <span class="material-symbols-outlined" aria-hidden="true">local_offer</span>
+          <span>Use code <span class="promo-code-chip">FAST10</span> for 10% off any booking</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="book-workspace">
+      <div class="container">
+        <div class="book-grid">
+          <!-- LEFT COLUMN: SEARCH, FILTERS, TUTOR LIST & BOOKED SESSIONS -->
+          <div>
+            <!-- Search Bar & Subject Filter -->
+            <div class="filter-panel" aria-label="Tutor search and filters">
+              <div class="filter-controls-row">
+                <div class="search-input-wrap">
+                  <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                  <label class="visually-hidden" for="tutor-search">Search tutors by name, course, or campus</label>
+                  <input
+                    class="form-control"
+                    id="tutor-search"
+                    type="search"
+                    placeholder="Search tutor, course (PF, OOP, DSA, Calculus), or campus..."
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div>
+                  <label class="visually-hidden" for="subject-filter">Filter by subject</label>
+                  <select class="form-control" id="subject-filter">
+                    <option value="all">All Subjects</option>
+                    <option value="PF">PF (Programming Fundamentals)</option>
+                    <option value="OOP">OOP (Object-Oriented Prog.)</option>
+                    <option value="Data Structures">Data Structures (DSA)</option>
+                    <option value="Calculus">Calculus &amp; Analytical Geometry</option>
+                    <option value="Database Systems">Database Systems</option>
+                    <option value="Operating Systems">Operating Systems</option>
+                    <option value="COAL">COAL (Assembly &amp; Logic)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-meta-row">
+                <div class="subject-pills" role="group" aria-label="Quick subject filters">
+                  <button class="filter-pill is-active" data-subject-pill="all" type="button">All</button>
+                  <button class="filter-pill" data-subject-pill="PF" type="button">PF</button>
+                  <button class="filter-pill" data-subject-pill="OOP" type="button">OOP</button>
+                  <button class="filter-pill" data-subject-pill="Data Structures" type="button">Data Structures</button>
+                  <button class="filter-pill" data-subject-pill="Calculus" type="button">Calculus</button>
+                </div>
+                <span class="results-count-badge" id="tutor-count-badge">6 Tutors Available</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Tutor Grid -->
+            <div class="book-tutors-grid" id="tutor-grid" aria-live="polite"></div>
+
+            <!-- Empty Search State -->
+            <div class="empty-tutors-state" id="empty-tutors-state" hidden>
+              <span class="material-symbols-outlined empty-icon" aria-hidden="true">person_search</span>
+              <h3>No senior tutors matched your search</h3>
+              <p id="empty-tutors-message">
+                Try clearing your keyword or switching back to All Subjects to browse available FAST mentors.
+              </p>
+              <button class="btn btn-primary btn-sm" id="reset-filters-btn" type="button">Reset Search &amp; Filters</button>
+            </div>
+
+            <!-- Persistent Booked Sessions List -->
+            <section class="booked-section" aria-label="Your booked sessions">
+              <div class="booked-header">
+                <h2 class="booked-title">Your Booked Sessions</h2>
+                <span class="booking-rate-pill" id="booked-count-pill">0 Scheduled</span>
+              </div>
+              <div class="booked-list" id="booked-sessions-list">
+                <p class="field-hint">No sessions booked yet. Select a senior tutor and confirm a slot to save your booking here.</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: BOOKING FORM & LIVE FEE CALCULATOR -->
+          <aside class="booking-sidebar" aria-label="Session booking form">
+            <section class="booking-card">
+              <div class="booking-card-head">
+                <div>
+                  <span class="modal-eyebrow">Schedule &amp; Fee Calculator</span>
+                  <h2 class="booking-card-title">Book Mentorship Session</h2>
+                </div>
+                <span class="booking-rate-pill" id="selected-rate-pill">PKR 850/hr</span>
+              </div>
+
+              <div class="booking-form-banner" id="booking-form-banner" role="alert" hidden>
+                <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                <span id="booking-form-banner-text"></span>
+              </div>
+
+              <form class="booking-form" id="booking-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="booking-tutor">
+                    Senior Tutor<span class="required-dot">*</span>
+                  </label>
+                  <select class="form-control" id="booking-tutor" name="tutorId" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-course">
+                    Course / Subject<span class="required-dot">*</span>
+                  </label>
+                  <select class="form-control" id="booking-course" name="course" required></select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="booking-mode">Session Mode</label>
+                    <select class="form-control" id="booking-mode" name="mode">
+                      <option value="In-Person (Campus Library / Lab)">In-Person (Campus)</option>
+                      <option value="Online (Google Meet)">Online (Google Meet)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="booking-duration">Duration</label>
+                    <select class="form-control" id="booking-duration" name="duration">
+                      <option value="1">1 hour</option>
+                      <option value="1.5">1.5 hours</option>
+                      <option value="2">2 hours</option>
+                      <option value="3">3 hours</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="booking-date">
+                      Preferred Date<span class="required-dot">*</span>
+                    </label>
+                    <input class="form-control" id="booking-date" name="date" type="date" required />
+                    <span class="form-error" id="booking-date-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="booking-time">
+                      Preferred Time<span class="required-dot">*</span>
+                    </label>
+                    <input class="form-control" id="booking-time" name="time" type="time" required />
+                    <span class="form-error" id="booking-time-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span class="field-hint">Quick slots (8:00 AM – 11:30 PM):</span>
+                  <div class="time-presets-row" role="group" aria-label="Quick time presets">
+                    <button class="time-preset-btn" data-preset-time="10:30" type="button">10:30 AM</button>
+                    <button class="time-preset-btn" data-preset-time="14:00" type="button">02:00 PM</button>
+                    <button class="time-preset-btn is-active" data-preset-time="16:00" type="button">04:00 PM</button>
+                    <button class="time-preset-btn" data-preset-time="20:30" type="button">08:30 PM</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-email">
+                    FAST Student NU-Email<span class="required-dot">*</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    id="booking-email"
+                    name="email"
+                    type="email"
+                    placeholder="i243182@nu.edu.pk"
+                    required
+                  />
+                  <span class="form-error" id="booking-email-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-topic">
+                    Topic / Lab Focus<span class="required-dot">*</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    id="booking-topic"
+                    name="topic"
+                    type="text"
+                    placeholder="e.g. Recursion trees, pointers, or sessional past papers"
+                    required
+                  />
+                  <span class="form-error" id="booking-topic-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="promo-code">Promo Code (Optional)</label>
+                  <div class="promo-row">
+                    <input
+                      class="form-control"
+                      id="promo-code"
+                      name="promoCode"
+                      type="text"
+                      placeholder="Try FAST10"
+                      autocomplete="off"
+                    />
+                    <button class="btn btn-secondary btn-sm" id="apply-promo-btn" type="button">Apply</button>
+                  </div>
+                  <span class="form-error" id="promo-error" aria-live="polite"></span>
+                  <span class="field-success" id="promo-success" aria-live="polite" hidden></span>
+                </div>
+
+                <!-- Live Fee Breakdown -->
+                <div class="fee-breakdown" aria-label="Live fee calculation">
+                  <div class="fee-row">
+                    <span>Tutor Hourly Rate</span>
+                    <strong id="fee-rate">PKR 850/hr</strong>
+                  </div>
+                  <div class="fee-row">
+                    <span>Subtotal (<span id="fee-duration-label">1 hr</span>)</span>
+                    <strong id="fee-subtotal">PKR 850</strong>
+                  </div>
+                  <div class="fee-row fee-row--discount" id="fee-discount-row" hidden>
+                    <span>Promo Discount (FAST10 • 10%)</span>
+                    <strong id="fee-discount">- PKR 85</strong>
+                  </div>
+                  <div class="fee-row fee-row--total">
+                    <span>Total Payable</span>
+                    <strong id="fee-total">PKR 850</strong>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary btn-lg btn-full" type="submit">
+                  <span>Confirm &amp; Book Session</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </button>
+              </form>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid footer-grid--3">
+        <!-- Brand Column -->
+        <div class="footer-brand-col">
+          <div class="footer-brand-row">
+            <div class="footer-crest">
+              <span class="material-symbols-outlined">school</span>
+            </div>
+            <span class="footer-brand-name">FASTutor</span>
+          </div>
+          <p class="footer-tagline">
+            Learn from seniors who've aced it. Verified peer mentorship built for FAST-NUCES students.
+          </p>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="footer-col">
+          <span class="footer-col-title">Explore</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html#best-tutors">Find Tutors</a></li>
+            <li><a class="footer-link" href="../index.html#exam-rush">Exam Rush</a></li>
+            <li><a class="footer-link" href="../index.html#exam-rush">Group Sessions</a></li>
+            <li><a class="footer-link" href="./study-tips.html">Study Tips</a></li>
+            <li><a class="footer-link" href="./about.html">About &amp; How it Works</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Guidelines Column -->
+        <div class="footer-col">
+          <span class="footer-col-title">Trust &amp; Policies</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="./terms.html">Terms of Service</a></li>
+            <li><a class="footer-link" href="./terms.html?tab=privacy">Privacy Policy</a></li>
+            <li><a class="footer-link" href="./terms.html?tab=community">Student Guidelines</a></li>
+            <li><a class="footer-link" href="./help-center.html">Help Center</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © 2026 FASTutor. Built for the FAST-NUCES student community. Not affiliated with FAST-NUCES administration.
+        </span>
+        <div class="footer-legal-links">
+          <a href="./terms.html">Terms of Service</a>
+          <span aria-hidden="true">•</span>
+          <a href="./terms.html?tab=privacy">Privacy Policy</a>
+          <span aria-hidden="true">•</span>
+          <a href="./terms.html?tab=community">Student Guidelines</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONFIRMATION POPUP MODAL ==================== -->
+  <div class="modal-backdrop" id="confirm-modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      id="confirm-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-modal-title"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="confirm-ref-eyebrow">Booking Confirmed • FT-0000</span>
+          <h3 class="modal-title" id="confirm-modal-title">Mentorship Session Reserved</h3>
+        </div>
+        <button class="modal-close-btn" id="confirm-close-x" type="button" aria-label="Close confirmation popup">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="booking-confirm-card">
+        <div class="confirm-icon-circle">
+          <span class="material-symbols-outlined">check_circle</span>
+        </div>
+        <h4 class="confirm-slot-heading" id="confirm-heading">Session booked with Senior Mentor</h4>
+        <p class="confirm-mode-badge" id="confirm-subheading">In-Person • Confirmed</p>
+
+        <div class="confirm-details-grid" id="confirm-details-grid"></div>
+      </div>
+
+      <div class="modal-footer modal-footer--center">
+        <button class="btn btn-primary btn-md" id="confirm-done-btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/book-session.js"></script>
+</body>
+</html>

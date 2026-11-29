@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Login &amp; Sign Up | FASTutor</title>
+  <meta
+    name="description"
+    content="Sign in as a FAST student or verified senior tutor, or create your FASTutor account with your official @nu.edu.pk email."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=arrow_forward,check_circle,close,error,info,lock,logout,menu,person,person_add,school,verified,verified_user&display=block"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand-link" href="../index.html" aria-label="FASTutor home">
+          <div class="brand-crest">
+            <span class="material-symbols-outlined brand-crest-icon">school</span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-name">FASTutor</span>
+              <span class="badge-verified-pill">Verified</span>
+            </div>
+            <span class="brand-subtitle">FAST-NUCES Peer Mentorship</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a class="nav-link" href="../index.html#best-tutors">Find Tutors</a>
+          <a class="nav-link nav-link--rush" href="../index.html#exam-rush">
+            <span>Exam Rush</span>
+            <span class="ping-indicator" aria-hidden="true">
+              <span class="ping-ring"></span>
+              <span class="ping-dot"></span>
+            </span>
+          </a>
+          <a class="nav-link" href="./study-tips.html">Study Tips</a>
+          <a class="nav-link" href="../index.html?modal=apply">Become a Tutor</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <!-- Logged-out Navbar Actions -->
+        <div class="header-actions" id="nav-guest-actions">
+          <a class="btn-ghost-nav" href="./auth.html?tab=student-login" data-switch-tab="student-login">Log in</a>
+          <a class="btn btn-primary btn-sm" href="./auth.html?tab=signup" data-switch-tab="signup">Get Started</a>
+        </div>
+
+        <!-- Logged-in Navbar Session Controls -->
+        <div class="nav-session-bar" id="nav-user-actions" hidden>
+          <div class="nav-user-pill" title="Signed-in FASTutor profile">
+            <span class="nav-user-avatar" id="nav-user-avatar" aria-hidden="true">F</span>
+            <span class="nav-user-name" id="nav-user-name">Student</span>
+            <span class="nav-role-badge" id="nav-user-role">Student</span>
+          </div>
+          <button class="btn btn-secondary btn-xs" id="nav-logout-btn" type="button">
+            <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </button>
+        </div>
+
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="../index.html#best-tutors">Find Tutors</a>
+        <a class="mobile-nav-link mobile-nav-link--rush" href="../index.html#exam-rush">
+          <span>Exam Rush</span>
+          <span class="ping-indicator" aria-hidden="true">
+            <span class="ping-ring"></span>
+            <span class="ping-dot"></span>
+          </span>
+        </a>
+        <a class="mobile-nav-link" href="./study-tips.html">Study Tips</a>
+        <a class="mobile-nav-link" href="../index.html?modal=apply">Become a Tutor</a>
+
+        <div class="mobile-nav-actions" id="mobile-guest-actions">
+          <a class="btn btn-secondary btn-full" href="./auth.html?tab=student-login" data-switch-tab="student-login">Log in</a>
+          <a class="btn btn-primary btn-full" href="./auth.html?tab=signup" data-switch-tab="signup">Get Started</a>
+        </div>
+
+        <div class="mobile-nav-actions" id="mobile-user-actions" hidden>
+          <div class="mobile-session-card">
+            <div>
+              <div class="mobile-session-name" id="mobile-user-name">Student</div>
+              <div class="mobile-session-role" id="mobile-user-role">Verified Student</div>
+            </div>
+            <button class="btn btn-secondary btn-xs" id="mobile-logout-btn" type="button">
+              <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="auth-main">
+    <section class="auth-section">
+      <div class="container">
+        <div class="auth-grid">
+          <!-- Left Column: FASTutor Portal Highlights -->
+          <aside class="auth-showcase" aria-label="FASTutor authentication highlights">
+            <div class="eyebrow-pill">
+              <span class="eyebrow-dot"></span>
+              <span class="eyebrow-text">FAST-NUCES Campus Portal</span>
+            </div>
+
+            <h1 class="auth-hero-title">
+              Access verified peer mentorship <span>across every campus.</span>
+            </h1>
+
+            <p class="auth-hero-lead">
+              Sign in with your official @nu.edu.pk account to book 1-on-1 sessional prep, join Exam Rush revision hubs, or manage your senior tutor schedule.
+            </p>
+
+            <div class="auth-benefits-card">
+              <h2 class="auth-benefits-heading">Built on Flex &amp; NU-ID trust</h2>
+
+              <ul class="auth-benefits-list">
+                <li class="auth-benefit-item">
+                  <div class="auth-benefit-icon" aria-hidden="true">
+                    <span class="material-symbols-outlined">verified_user</span>
+                  </div>
+                  <div class="auth-benefit-copy">
+                    <strong>Verified @nu.edu.pk Community</strong>
+                    <span>Every learner and mentor authenticates with an active university email so peer spaces remain campus-safe.</span>
+                  </div>
+                </li>
+
+                <li class="auth-benefit-item">
+                  <div class="auth-benefit-icon" aria-hidden="true">
+                    <span class="material-symbols-outlined">school</span>
+                  </div>
+                  <div class="auth-benefit-copy">
+                    <strong>Dedicated Student &amp; Tutor Portals</strong>
+                    <span>Juniors book course mentors in seconds, while senior tutors track verified subjects and session availability.</span>
+                  </div>
+                </li>
+
+                <li class="auth-benefit-item">
+                  <div class="auth-benefit-icon" aria-hidden="true">
+                    <span class="material-symbols-outlined">lock</span>
+                  </div>
+                  <div class="auth-benefit-copy">
+                    <strong>Persistent Browser Session</strong>
+                    <span>Stay signed in across pages with instant session status and one-click sign out in the navigation bar.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <blockquote class="auth-quote">
+                "Signing up took less than a minute with my NU-ID, and I booked an AVL &amp; recursion walkthrough the very same evening."
+                <cite>— Daniyal Raza • BS(CS) Islamabad Campus</cite>
+              </blockquote>
+            </div>
+          </aside>
+
+          <!-- Right Column: 3-Tab Auth Card -->
+          <section class="auth-card" aria-label="Account authentication portal">
+            <div class="auth-card-head">
+              <div>
+                <span class="auth-card-eyebrow" id="auth-portal-eyebrow">Student Portal</span>
+                <h2 class="auth-card-title" id="auth-portal-title">Welcome back, FASTian</h2>
+              </div>
+              <span class="auth-campus-pill">
+                <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                <span>NU-ID Protected</span>
+              </span>
+            </div>
+
+            <!-- Persistent Active Session Card (shown when signed in) -->
+            <div class="active-session-box" id="active-session-box" hidden>
+              <div class="active-session-header">
+                <div class="active-session-user">
+                  <div class="active-session-avatar" id="card-session-avatar" aria-hidden="true">F</div>
+                  <div>
+                    <div class="active-session-name" id="card-session-name">Signed-in User</div>
+                    <div class="active-session-meta" id="card-session-meta">Student • Islamabad Campus</div>
+                  </div>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="card-logout-btn" type="button">
+                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">logout</span>
+                  <span>Logout</span>
+                </button>
+              </div>
+              <div class="active-session-actions">
+                <a class="btn btn-primary btn-sm" href="../index.html#best-tutors">
+                  <span>Browse Verified Tutors</span>
+                  <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a class="btn btn-secondary btn-sm" href="./study-tips.html">Explore Study Tips</a>
+              </div>
+            </div>
+
+            <!-- 3 Tabs: Student Login | Tutor Login | Sign Up -->
+            <div class="auth-portal-tabs" role="tablist" aria-label="Authentication mode">
+              <button
+                class="auth-portal-tab is-active"
+                id="tab-student-login"
+                data-auth-tab="student-login"
+                role="tab"
+                type="button"
+                aria-selected="true"
+                aria-controls="panel-student-login"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                <span>Student Login</span>
+              </button>
+
+              <button
+                class="auth-portal-tab"
+                id="tab-tutor-login"
+                data-auth-tab="tutor-login"
+                role="tab"
+                type="button"
+                aria-selected="false"
+                aria-controls="panel-tutor-login"
+                tabindex="-1"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">school</span>
+                <span>Tutor Login</span>
+              </button>
+
+              <button
+                class="auth-portal-tab"
+                id="tab-signup"
+                data-auth-tab="signup"
+                role="tab"
+                type="button"
+                aria-selected="false"
+                aria-controls="panel-signup"
+                tabindex="-1"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+                <span>Sign Up</span>
+              </button>
+            </div>
+
+            <!-- Global Auth Feedback Banner -->
+            <div class="auth-banner" id="auth-banner" role="status" aria-live="polite" hidden>
+              <span class="material-symbols-outlined" id="auth-banner-icon" aria-hidden="true">check_circle</span>
+              <div id="auth-banner-text"></div>
+            </div>
+
+            <!-- TAB 1: STUDENT LOGIN -->
+            <div id="panel-student-login" role="tabpanel" aria-labelledby="tab-student-login">
+              <form class="auth-form" id="student-login-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="student-email">
+                    Official NU-ID Email<span class="required-dot">*</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    id="student-email"
+                    name="studentEmail"
+                    type="email"
+                    placeholder="i243182@nu.edu.pk"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form-error" id="student-email-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label class="form-label" for="student-password">
+                      Password<span class="required-dot">*</span>
+                    </label>
+                    <button
+                      class="auth-inline-link"
+                      type="button"
+                      data-toggle-recovery="student-recovery-box"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div class="password-field-wrap">
+                    <input
+                      class="form-control"
+                      id="student-password"
+                      name="studentPassword"
+                      type="password"
+                      placeholder="Enter your password"
+                      autocomplete="current-password"
+                      required
+                    />
+                    <button
+                      class="password-toggle-btn"
+                      type="button"
+                      data-toggle-password="student-password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
+                  <span class="form-error" id="student-password-error" aria-live="polite"></span>
+                </div>
+
+                <label class="auth-checkbox-row">
+                  <input type="checkbox" id="student-remember" checked />
+                  <span>Keep my student session active in this browser</span>
+                </label>
+
+                <button class="btn btn-primary btn-lg btn-full" type="submit">
+                  <span>Log in as Student</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </button>
+              </form>
+
+              <div class="recovery-box" id="student-recovery-box" hidden style="margin-top: 1rem;">
+                <strong style="font-size: 13px; color: var(--color-primary);">Reset Student Password</strong>
+                <span class="field-hint">Enter your @nu.edu.pk email to receive reset instructions.</span>
+                <input
+                  class="form-control"
+                  id="student-recovery-email"
+                  type="email"
+                  placeholder="i24xxxx@nu.edu.pk"
+                  aria-label="Student recovery email"
+                />
+                <span class="form-error" id="student-recovery-error" aria-live="polite"></span>
+                <div class="recovery-actions">
+                  <button class="btn btn-primary btn-xs" type="button" data-send-recovery="student">Send Reset Link</button>
+                  <button class="btn btn-secondary btn-xs" type="button" data-close-recovery="student-recovery-box">Cancel</button>
+                </div>
+                <span class="field-hint" id="student-recovery-status" role="status"></span>
+              </div>
+            </div>
+
+            <!-- TAB 2: TUTOR LOGIN -->
+            <div id="panel-tutor-login" role="tabpanel" aria-labelledby="tab-tutor-login" hidden>
+              <form class="auth-form" id="tutor-login-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="tutor-email">
+                      Mentor NU-ID Email<span class="required-dot">*</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      id="tutor-email"
+                      name="tutorEmail"
+                      type="email"
+                      placeholder="i221045@nu.edu.pk"
+                      autocomplete="email"
+                      required
+                    />
+                    <span class="form-error" id="tutor-email-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="tutor-roll">
+                      Verified Roll No.<span class="required-dot">*</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      id="tutor-roll"
+                      name="tutorRoll"
+                      type="text"
+                      placeholder="22I-1045"
+                      required
+                    />
+                    <span class="form-error" id="tutor-roll-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label class="form-label" for="tutor-password">
+                      Password<span class="required-dot">*</span>
+                    </label>
+                    <button
+                      class="auth-inline-link"
+                      type="button"
+                      data-toggle-recovery="tutor-recovery-box"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div class="password-field-wrap">
+                    <input
+                      class="form-control"
+                      id="tutor-password"
+                      name="tutorPassword"
+                      type="password"
+                      placeholder="Enter your mentor password"
+                      autocomplete="current-password"
+                      required
+                    />
+                    <button
+                      class="password-toggle-btn"
+                      type="button"
+                      data-toggle-password="tutor-password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
+                  <span class="form-error" id="tutor-password-error" aria-live="polite"></span>
+                </div>
+
+                <label class="auth-checkbox-row">
+                  <input type="checkbox" id="tutor-remember" checked />
+                  <span>Keep my senior tutor session active in this browser</span>
+                </label>
+
+                <button class="btn btn-primary btn-lg btn-full" type="submit">
+                  <span>Log in as Senior Tutor</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </button>
+              </form>
+
+              <div class="recovery-box" id="tutor-recovery-box" hidden style="margin-top: 1rem;">
+                <strong style="font-size: 13px; color: var(--color-primary);">Reset Mentor Password</strong>
+                <span class="field-hint">Enter your verified tutor @nu.edu.pk email.</span>
+                <input
+                  class="form-control"
+                  id="tutor-recovery-email"
+                  type="email"
+                  placeholder="i22xxxx@nu.edu.pk"
+                  aria-label="Tutor recovery email"
+                />
+                <span class="form-error" id="tutor-recovery-error" aria-live="polite"></span>
+                <div class="recovery-actions">
+                  <button class="btn btn-primary btn-xs" type="button" data-send-recovery="tutor">Send Reset Link</button>
+                  <button class="btn btn-secondary btn-xs" type="button" data-close-recovery="tutor-recovery-box">Cancel</button>
+                </div>
+                <span class="field-hint" id="tutor-recovery-status" role="status"></span>
+              </div>
+            </div>
+
+            <!-- TAB 3: SIGN UP -->
+            <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+              <form class="auth-form" id="signup-form" novalidate>
+                <div class="form-group">
+                  <span class="form-label">Register As<span class="required-dot">*</span></span>
+                  <div class="signup-role-grid">
+                    <label class="role-choice">
+                      <input type="radio" name="signupRole" value="student" checked />
+                      <span class="role-choice-card">
+                        <strong>FAST Student</strong>
+                        <span>Book 1-on-1 &amp; group sessions</span>
+                      </span>
+                    </label>
+                    <label class="role-choice">
+                      <input type="radio" name="signupRole" value="tutor" />
+                      <span class="role-choice-card">
+                        <strong>Senior Tutor</strong>
+                        <span>Mentor juniors (3.20+ CGPA)</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="signup-name">
+                      Full Name<span class="required-dot">*</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      id="signup-name"
+                      name="signupName"
+                      type="text"
+                      placeholder="e.g. Ayesha Noor"
+                      autocomplete="name"
+                      required
+                    />
+                    <span class="form-error" id="signup-name-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="signup-roll">
+                      Roll Number<span class="required-dot">*</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      id="signup-roll"
+                      name="signupRoll"
+                      type="text"
+                      placeholder="24I-3182"
+                      required
+                    />
+                    <span class="form-error" id="signup-roll-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="signup-campus">
+                      FAST Campus<span class="required-dot">*</span>
+                    </label>
+                    <select class="form-control" id="signup-campus" name="signupCampus" required>
+                      <option value="">Select campus</option>
+                      <option value="Islamabad">Islamabad (H-11/4)</option>
+                      <option value="Lahore">Lahore (Faisal Town)</option>
+                      <option value="Karachi">Karachi (Shah Latif &amp; City)</option>
+                      <option value="Peshawar">Peshawar (Hayatabad)</option>
+                      <option value="Chiniot-Faisalabad">Chiniot-Faisalabad</option>
+                    </select>
+                    <span class="form-error" id="signup-campus-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="signup-email">
+                      Official NU-ID Email<span class="required-dot">*</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      id="signup-email"
+                      name="signupEmail"
+                      type="email"
+                      placeholder="i243182@nu.edu.pk"
+                      autocomplete="email"
+                      required
+                    />
+                    <span class="form-error" id="signup-email-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <!-- Extra fields revealed when Senior Tutor is selected -->
+                <div class="tutor-verify-box" id="signup-tutor-fields" hidden>
+                  <div class="tutor-verify-title">
+                    <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                    <span>Flex Transcript Verification Details</span>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label" for="signup-cgpa">
+                        Current CGPA (Min 3.20)<span class="required-dot">*</span>
+                      </label>
+                      <input
+                        class="form-control"
+                        id="signup-cgpa"
+                        name="signupCgpa"
+                        type="number"
+                        step="0.01"
+                        min="2.00"
+                        max="4.00"
+                        placeholder="e.g. 3.65"
+                      />
+                      <span class="form-error" id="signup-cgpa-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="signup-courses">
+                        Courses (Grade A / A-)<span class="required-dot">*</span>
+                      </label>
+                      <input
+                        class="form-control"
+                        id="signup-courses"
+                        name="signupCourses"
+                        type="text"
+                        placeholder="CS-2001 DSA, CS-1002 PF"
+                      />
+                      <span class="form-error" id="signup-courses-error" aria-live="polite"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="signup-password">
+                      Password<span class="required-dot">*</span>
+                    </label>
+                    <div class="password-field-wrap">
+                      <input
+                        class="form-control"
+                        id="signup-password"
+                        name="signupPassword"
+                        type="password"
+                        placeholder="Create a strong password"
+                        autocomplete="new-password"
+                        required
+                      />
+                      <button
+                        class="password-toggle-btn"
+                        type="button"
+                        data-toggle-password="signup-password"
+                        aria-pressed="false"
+                      >
+                        Show
+                      </button>
+                    </div>
+                    <span class="form-error" id="signup-password-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="signup-confirm">
+                      Confirm Password<span class="required-dot">*</span>
+                    </label>
+                    <div class="password-field-wrap">
+                      <input
+                        class="form-control"
+                        id="signup-confirm"
+                        name="signupConfirm"
+                        type="password"
+                        placeholder="Re-enter password"
+                        autocomplete="new-password"
+                        required
+                      />
+                      <button
+                        class="password-toggle-btn"
+                        type="button"
+                        data-toggle-password="signup-confirm"
+                        aria-pressed="false"
+                      >
+                        Show
+                      </button>
+                    </div>
+                    <span class="form-error" id="signup-confirm-error" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <!-- Live Password Strength Meter -->
+                <div class="strength-wrap" id="strength-wrap" data-strength="0">
+                  <div class="strength-segments" aria-hidden="true">
+                    <span class="strength-seg"></span>
+                    <span class="strength-seg"></span>
+                    <span class="strength-seg"></span>
+                    <span class="strength-seg"></span>
+                  </div>
+                  <div class="strength-meta">
+                    <span class="field-hint">Password strength</span>
+                    <span class="strength-label" id="strength-label">Enter a password</span>
+                  </div>
+                  <div class="strength-rules" aria-live="polite">
+                    <span class="strength-rule" id="rule-length">• 8+ characters</span>
+                    <span class="strength-rule" id="rule-upper">• Uppercase letter</span>
+                    <span class="strength-rule" id="rule-number">• At least 1 number</span>
+                    <span class="strength-rule" id="rule-special">• Special character (!@#$)</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="auth-checkbox-row">
+                    <input type="checkbox" id="signup-terms" required />
+                    <span>
+                      I agree to FASTutor's
+                      <a href="./terms.html" style="color: var(--color-secondary-dark); font-weight: 600;">Terms of Service</a>
+                      and
+                      <a href="./terms.html?tab=community" style="color: var(--color-secondary-dark); font-weight: 600;">Student Guidelines</a>.
+                    </span>
+                  </label>
+                  <span class="form-error" id="signup-terms-error" aria-live="polite"></span>
+                </div>
+
+                <button class="btn btn-primary btn-lg btn-full" type="submit">
+                  <span>Create Verified Account</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid footer-grid--3">
+        <!-- Brand Column -->
+        <div class="footer-brand-col">
+          <div class="footer-brand-row">
+            <div class="footer-crest">
+              <span class="material-symbols-outlined">school</span>
+            </div>
+            <span class="footer-brand-name">FASTutor</span>
+          </div>
+          <p class="footer-tagline">
+            Learn from seniors who've aced it. Verified peer mentorship built for FAST-NUCES students.
+          </p>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="footer-col">
+          <span class="footer-col-title">Explore</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html#best-tutors">Find Tutors</a></li>
+            <li><a class="footer-link" href="../index.html#exam-rush">Exam Rush</a></li>
+            <li><a class="footer-link" href="../index.html#exam-rush">Group Sessions</a></li>
+            <li><a class="footer-link" href="./study-tips.html">Study Tips</a></li>
+            <li><a class="footer-link" href="./about.html">About &amp; How it Works</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Guidelines Column -->
+        <div class="footer-col">
+          <span class="footer-col-title">Trust &amp; Policies</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="./terms.html">Terms of Service</a></li>
+            <li><a class="footer-link" href="./terms.html?tab=privacy">Privacy Policy</a></li>
+            <li><a class="footer-link" href="./terms.html?tab=community">Student Guidelines</a></li>
+            <li><a class="footer-link" href="./help-center.html">Help Center</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © 2026 FASTutor. Built for the FAST-NUCES student community. Not affiliated with FAST-NUCES administration.
+        </span>
+        <div class="footer-legal-links">
+          <a href="./terms.html">Terms of Service</a>
+          <span aria-hidden="true">•</span>
+          <a href="./terms.html?tab=privacy">Privacy Policy</a>
+          <span aria-hidden="true">•</span>
+          <a href="./terms.html?tab=community">Student Guidelines</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
