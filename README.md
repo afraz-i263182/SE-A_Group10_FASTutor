@@ -28,6 +28,9 @@ Theme #30: Tutor finder (Education)
 | Study Tips | `pages/study-tips.html` | Kashan Shah (26I-3027) |
 | Terms & Policies (Terms of Service, Privacy Policy, Student Guidelines) | `pages/terms.html` | Kashan Shah (26I-3027) |
 | 404 Not Found | `pages/404.html` | Kashan Shah (26I-3027) |
+| Login & Sign Up | `pages/auth.html` | Amna (26I-3032) |
+| Book a Session | `pages/book-session.html` | Amna (26I-3032) |
+| Ask a Question (Q&A Board) | `pages/ask-question.html` | Amna (26I-3032) |
 | [TODO: pages of the remaining members] | | |
 
 The header, navigation bar and footer are shared by every page (`css/style.css` and `js/script.js`).
@@ -57,6 +60,20 @@ The header, navigation bar and footer are shared by every page (`css/style.css` 
 | Newsletter sign-up form with validation | Forms & Input | Study Tips | Kashan Shah |
 | Terms / Privacy / Student Guidelines tabs with keyboard navigation and `?tab=` deep links | Interaction | Terms & Policies | Kashan Shah |
 | Custom 404 page with "Back to FASTutor" and "Go back" actions | Interaction | 404 Not Found | Kashan Shah |
+| Login and Sign Up tab switcher with URL parameter (`?mode=`) support | Interaction | Login & Sign Up | Amna |
+| Real-time client-side form validation (FAST email check, password strength, confirm-password match) and error messages | Forms & Input | Login & Sign Up | Amna |
+| Password visibility toggle (show/hide) and Student / Tutor role selector | Interaction | Login & Sign Up | Amna |
+| Persistent authenticated user session saved in `localStorage` with redirect feedback | Data & Display | Login & Sign Up | Amna |
+| Tutor directory search by name, course code, or topic with live result count and empty state | Data & Display | Book a Session | Amna |
+| Subject category filter pills and session format (1-on-1 / Online / Campus) filtering | Interaction | Book a Session | Amna |
+| Dynamic session fee calculator based on selected tutor hourly rate and session duration | Data & Display | Book a Session | Amna |
+| Booking form with date/time slot selection, input validation, and instant booking confirmation summary | Forms & Input | Book a Session | Amna |
+| Saved session bookings persisted in `localStorage` and rendered in an upcoming sessions list | Data & Display | Book a Session | Amna |
+| Post-a-question composer form with course tag selector, title/body validation, and live board insertion | Forms & Input | Ask a Question | Amna |
+| Course tag filter pills, keyword search bar, and sort toggle (Newest / Most Upvoted) | Interaction | Ask a Question | Amna |
+| Interactive upvote counter toggle and inline reply thread drawer per question | Interaction | Ask a Question | Amna |
+| Full Q&A board state (questions, replies, and vote counts) persisted across reloads via `localStorage` | Data & Display | Ask a Question | Amna |
+| Mobile-first responsive layouts with keyboard-accessible focus states across all three pages | Responsive & Accessible | Login & Sign Up, Book a Session, Ask a Question | Amna |
 | [TODO: features of the remaining members] | | | |
 
 ## Contribution Table
@@ -65,8 +82,8 @@ The header, navigation bar and footer are shared by every page (`css/style.css` 
 |------|---------|-------------|----------------|
 | Afraz Hassan | 26I-3182 | Home, About & How it Works, Help Center | Course search and campus filters, course-card filtering, role toggle, FAQ accordion, booking wizard, tutor application form, log in form, accessible modals and mobile menu, About tabs and verification checklist, Help Center search, FAQ tabs and contact form |
 | Kashan Shah | 26I-3027 | Study Tips, Terms & Policies, 404 Not Found | Article filter and search, article reader modal, newsletter form, policy tabs with deep links, custom 404 page |
-| [TODO: full name] | 26I-3032 | [TODO] | [TODO] |
-| [TODO: full name] | [TODO] | [TODO] | [TODO] |
+| Amna | 26I-3032 | Login & Sign Up, Book a Session, Ask a Question | Login/Sign Up tab switcher with `?mode=` URL support, real-time client-side form validation, password visibility toggle, Student/Tutor role selector, `localStorage` user session persistence, tutor directory search and subject/format filters, dynamic session fee calculator, booking slot form with confirmation summary and saved bookings list, interactive Q&A composer form, course tag filters, keyword search, Newest/Most Upvoted sort toggle, upvote counter toggle, inline reply threads, and `localStorage` Q&A board persistence |
+
 | [TODO: full name] | [TODO] | [TODO] | [TODO] |
 
 <!-- Add a sixth row if the group has 6 members. -->
