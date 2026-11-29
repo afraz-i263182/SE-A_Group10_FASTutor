@@ -28,9 +28,5 @@
       activate(tabs[next].dataset.tab, true);
     });
   });
-  const requestedTab = new URLSearchParams(window.location.search).get('tab');
-  const initialTab = tabs.some((tab) => tab.dataset.tab === requestedTab)
-    ? requestedTab
-    : tabs[0]?.dataset.tab;
-  if (initialTab) activate(initialTab);
+  if (tabs.length) activate(tabs[0].dataset.tab);
 })();
