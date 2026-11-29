@@ -1,7 +1,4 @@
 
-/* FASTutor - Tutor Profile Page
-   Page 6
-   Uses the existing FASTutor design system.*/
 /* MAIN SECTION */
 .profile-main {
   min-height: 70vh;
@@ -11,7 +8,6 @@
 .profile-section {
   width: 100%;
 }
-
 .profile-breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -21,24 +17,18 @@
   font-size: 0.875rem;
   color: var(--color-outline);
 }
-
 .profile-breadcrumb a {
   color: var(--color-on-surface-variant);
   transition: color 0.2s ease;
 }
-
 .profile-breadcrumb a:hover {
   color: var(--color-secondary);
 }
-
 .profile-breadcrumb .current {
   color: var(--color-primary);
   font-weight: 700;
 }
-
-
 /* PROFILE CARD */
-
 .profile-card {
   max-width: 900px;
   margin: 0 auto;
@@ -48,10 +38,7 @@
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card-hover);
 }
-
-
 /* TOP PROFILE INFORMATION */
-
 .profile-top {
   display: flex;
   align-items: center;
@@ -73,7 +60,6 @@
   background:
     radial-gradient(circle at 50% 30%, #ffffff, #e2e8f0);
 }
-
 .avatar-initials {
   display: grid;
   place-items: center;
@@ -85,7 +71,6 @@
   font-weight: 800;
   color: var(--color-primary);
 }
-
 .avatar-verified {
   position: absolute;
   right: 5px;
