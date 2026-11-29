@@ -1,0 +1,80 @@
+Turn 1: Context and the brief
+
+Me: I am a first-semester software engineering student and I am doing three pages of our group's FASTutor website. I have drawn the paper prototypes for each one. I am attaching them along with our shared style.css. The pages are:
+
+Tutor Dashboard
+Study Resources & Library
+Group Sessions & Workshops
+
+Please build each page as its own HTML, CSS and JS file. Strictly follow the theme in style.css (Oxford navy, jade teal, honey gold, Plus Jakarta Sans for headings and Inter for body). Do not invent a new colour palette or font. Our repo has the folders css, js and pages.
+
+AI: I read style.css first. It already defines the header (.site-header, .brand-link, .main-nav, .nav-link), buttons (.btn-primary, .btn-secondary, .btn-amber, .btn-glass), modals (.modal-backdrop, .modal-dialog), form controls (.form-control) and the footer legal links. I will reuse those and only add what the three pages need.
+
+Plan:
+
+css/pages-shared.css: things all three pages share (page heading row, panels, tags, filters sidebar, pagination, empty states, toasts, avatar circles). It uses only tokens from style.css.
+js/common.js: shared helpers (mobile menu, accessible modal open/close with Escape and focus trap, toast messages, safe text escaping, localStorage wrapper).
+One HTML, CSS and JS file per page.
+Every page links ../css/style.css first, then pages-shared.css, then its own CSS.
+
+I will match your sketches (layout, labels, button wording, sample data such as Ayesha Noor, PKR 300 and 8/15 seats) and make everything in them work. Before I start: should the sample data be fixed demo data, or connected to a backend?
+
+Turn 2: Answering the question
+
+Me: Fixed demo data inside the JS for now. We have not learned backends. Keep it easy to replace later. Also keep the pages usable on a phone, because most students will open it on their phones.
+
+AI: Understood. Each JS file keeps its demo data in clearly named arrays at the top, so replacing them with real API calls later is a small change. Layouts collapse to one column under 900px, the sidebar becomes a scrolling strip on the dashboard, and cards stack their buttons on small screens.
+
+Turn 3: Tutor Dashboard
+
+Me: Start with the Tutor Dashboard (paper sketch 1). It has a sidebar, "Hello, Ayesha", profile completion at 70%, new session requests with Accept and Decline, today's schedule, an availability grid, earnings cards, payout history and reviews.
+
+AI: Built pages/tutor-dashboard.html, css/tutor-dashboard.css and js/tutor-dashboard.js.
+
+What works:
+
+Session requests: Accept and Decline remove the request, update the count and the "You have N new session requests" line, and show a confirmation. The "Upcoming" line under today's schedule updates too. An empty state appears when nothing is left.
+Availability editor: each block toggles (accessible with the keyboard and screen readers), shows "unsaved changes", and Save changes stores it in the browser.
+Profile completion: Complete profile (and Settings) opens a checklist whose items add up to the percentage; saving updates the progress bar.
+Reviews: "See all reviews" expands and collapses the list.
+Sidebar: links scroll to their sections and highlight as you scroll; Resources goes to the Study Resources page.
+Turn 4: Study Resources & Library
+
+Me: Next is the Study Resources & Library (sketches 2 to 5: the list, the preview popup, the upload popup and the report popup).
+
+AI: Built pages/study-resources.html, css/study-resources.css and js/study-resources.js.
+
+Filters: course (one at a time), topic (changes with the course) and type. The breadcrumb ("Courses > MT-1003 Calculus > ...") follows the selected course and topics.
+Search: filters by title, topic or uploader as you type.
+Pagination: four resources per page, with previous and next buttons.
+Preview popup: title, uploader, star rating, a first-page placeholder, and Report, Download and Close buttons.
+Download: produces a small demo text file for now; real files come with a backend.
+Report popup: the three reasons from your sketch plus a details box. A reason must be chosen, and "Other" requires some detail.
+Upload popup: title, course, topic, type and file. It checks for empty fields and a 10 MB limit, then adds the resource to the top of the list.
+Turn 5: Group Sessions & Workshops
+
+Me: Last one is Group Sessions & Workshops (sketches 6 to 8: the main page, the details popup and the host popup). This page must be included in our final submission, so please make it complete.
+
+AI: Built pages/group-sessions.html, css/group-sessions.css and js/group-sessions.js.
+
+Live exam support banner: "Join Group Session" opens the soonest session that still has seats; "Find Standby Tutors" links to the Find Tutors page.
+Filters: course, type, mode (online or on campus), max price slider and "Show only joined". Sorting: soonest, price (both ways) and most seats left.
+Session cards: date block, course code, type, host with rating, time and place, seats bar (teal, amber when nearly full, red when full), price, and View details / Join session.
+Joining: joining adds you to the seat count; full sessions offer Join waitlist; joined sessions offer Leave session. Your choices are remembered in the browser.
+Details popup: host, time and duration, mode, description, attendee avatars, seats left and price, with Join now.
+Host a session popup: every field in the sketch, plus a location field that appears for on-campus sessions. It validates the form and adds the session to the list when you press Publish.
+Turn 6: Review and fixes
+
+Me: Please check all three pages against my sketches before you give them to me.
+
+AI: I opened all three pages in a browser at 1440 px wide and compared them with the sketches. There were no console errors. I fixed three differences:
+
+The search box and Host a session button were wrapping onto two lines; they now sit side by side as in the sketch.
+Day numbers on the session cards are padded ("01 DEC") as drawn.
+The sidebar kept "Requests" highlighted at the top of the dashboard; it now highlights Dashboard until you scroll down.
+
+Notes for the team:
+
+Navigation links such as find-tutors.html, exam-rush.html and study-tips.html point to pages other members are building. Check the file names match when the branches are merged.
+Icons use the Google "Material Symbols Outlined" font, which needs an internet connection.
+Data resets on refresh except availability, profile progress and joined sessions, which are saved in the browser's localStorage.
