@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=school,search,arrow_back,arrow_forward,home,menu,book_2,help,explore&display=block" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=arrow_back,arrow_forward,book_2,close,explore,help,home,menu,school,search&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/404.css" />
 </head>
 <body class="notfound-page">
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <div class="header-left">
         <a class="brand-link" href="../index.html" aria-label="FASTutor home">
@@ -23,9 +23,55 @@
             <span class="brand-subtitle">FAST-NUCES Peer Mentorship</span>
           </div>
         </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a class="nav-link" data-nav="find-tutors" href="../index.html#find-tutors">Find Tutors</a>
+          <a class="nav-link" data-nav="group-sessions" href="../index.html#exam-rush">Group Sessions</a>
+          <a class="nav-link" data-nav="study-resources" href="../index.html#study-resources">Study Resources</a>
+          <a class="nav-link" data-nav="practice-exams" href="../index.html#courses">Past Papers</a>
+          <a class="nav-link nav-link--rush" data-nav="exam-rush" href="../index.html#exam-rush">
+            <span>Exam Rush</span>
+            <span class="ping-indicator" aria-hidden="true">
+              <span class="ping-ring"></span>
+              <span class="ping-dot"></span>
+            </span>
+          </a>
+          <a class="nav-link" data-nav="become-a-tutor" href="../index.html#become-a-tutor">Become a Tutor</a>
+        </nav>
       </div>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="../index.html#find-tutors">Find a Tutor <span class="material-symbols-outlined">arrow_forward</span></a>
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" data-nav="find-tutors" href="../index.html#find-tutors">Find Tutors</a>
+        <a class="mobile-nav-link" data-nav="group-sessions" href="../index.html#exam-rush">Group Sessions</a>
+        <a class="mobile-nav-link" data-nav="study-resources" href="../index.html#study-resources">Study Resources</a>
+        <a class="mobile-nav-link" data-nav="practice-exams" href="../index.html#courses">Past Papers</a>
+        <a class="mobile-nav-link mobile-nav-link--rush" data-nav="exam-rush" href="../index.html#exam-rush">
+          <span>Exam Rush</span>
+          <span class="ping-indicator" aria-hidden="true">
+            <span class="ping-ring"></span>
+            <span class="ping-dot"></span>
+          </span>
+        </a>
+        <a class="mobile-nav-link" data-nav="become-a-tutor" href="../index.html#become-a-tutor">Become a Tutor</a>
+        <div class="mobile-nav-actions">
+          <a class="btn btn-secondary btn-full" href="../index.html">Back to Home</a>
+          <a class="btn btn-primary btn-full" href="../index.html#find-tutors">Find a Tutor</a>
+        </div>
       </div>
     </div>
   </header>
@@ -82,5 +128,6 @@
       <p class="notfound-copyright">© 2025 FASTutor. Built for the FAST-NUCES student community.</p>
     </div>
   </footer>
+  <script src="../js/script.js"></script>
 </body>
 </html>
