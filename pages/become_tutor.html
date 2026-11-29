@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Tutor | FASTutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,400,0..1&display=block" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .apply-main {
+      padding: 7rem 1rem 3rem;
+      background: var(--color-surface);
+    }
+
+    .apply-wrap {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .apply-heading {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .apply-heading h1 {
+      font-family: var(--font-display);
+      color: var(--color-primary);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+    }
+
+    .apply-heading p {
+      color: var(--color-on-surface-variant);
+      margin-top: .5rem;
+    }
+
+    .apply-card {
+      background: white;
+      border: 1px solid var(--color-outline-variant);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card-hover);
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .apply-form {
+      display: grid;
+      gap: .9rem;
+    }
+
+    .input-row,
+    .upload-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      min-height: 58px;
+      border: 1px solid var(--color-outline-variant);
+      border-radius: 13px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .input-row:focus-within {
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 0 3px rgba(13,148,136,.12);
+    }
+
+    .input-icon {
+      display: grid;
+      place-items: center;
+      color: var(--color-secondary-dark);
+      background: var(--color-primary-subtle);
+      border-right: 1px solid var(--color-outline-variant);
+      font-size: 21px;
+    }
+
+    .input-row input,
+    .input-row select,
+    .input-row textarea {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--color-on-surface);
+      padding: .9rem 1rem;
+      font: 500 14px var(--font-body);
+    }
+
+    .input-row textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .input-row select {
+      cursor: pointer;
+    }
+
+    .upload-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .6rem .8rem;
+      flex-wrap: wrap;
+    }
+
+    .upload-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-on-surface-variant);
+    }
+
+    .upload-content input {
+      max-width: 100%;
+      font-size: 13px;
+    }
+
+    .terms-line {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      color: var(--color-on-surface-variant);
+      font-size: 13px;
+      padding: .25rem;
+    }
+
+    .terms-line input {
+      accent-color: var(--color-secondary);
+      width: 17px;
+      height: 17px;
+    }
+
+    .terms-line a {
+      color: var(--color-secondary-dark);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .submit-application {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-full);
+      padding: 1rem;
+      color: white;
+      background: var(--color-primary);
+      font: 700 15px var(--font-display);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .submit-application:hover {
+      background: var(--color-secondary-dark);
+      transform: translateY(-1px);
+    }
+
+    .form-message {
+      display: none;
+      padding: .8rem 1rem;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .form-message.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .success-panel.show {
+      display: block;
+    }
+
+    .success-mark {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      margin: auto auto 1rem;
+      border-radius: 50%;
+      background: var(--color-secondary);
+      color: white;
+    }
+
+    /* Success check-circle icon */
+    .success-mark svg {
+      width: 34px;
+      height: 34px;
+      stroke-width: 2.5;
+    }
+
+    .success-panel h2 {
+      color: var(--color-primary);
+      font-family: var(--font-display);
+    }
+
+    .success-panel p {
+      color: var(--color-on-surface-variant);
+      margin: .7rem 0 1.2rem;
+    }
+
+    .dashboard-link {
+      display: inline-block;
+      padding: .75rem 1.3rem;
+      border-radius: var(--radius-md);
+      background: var(--color-primary);
+      color: white;
+      font-weight: 700;
+    }
+
+    @media(max-width: 520px) {
+      .apply-main {
+        padding: 6rem .8rem 2rem;
+      }
+
+      .input-row,
+      .upload-row {
+        grid-template-columns: 46px minmax(0, 1fr);
+      }
+
+      .input-row input,
+      .input-row select,
+      .input-row textarea {
+        padding: .8rem .75rem;
+        font-size: 13px;
+      }
+
+      .upload-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+
+      <div class="header-left">
+        <a class="brand-link" href="../index.html">
+          <div class="brand-crest">
+            <span class="material-symbols-outlined brand-crest-icon">school</span>
+          </div>
+
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-name">FASTutor</span>
+              <span class="badge-verified-pill">Verified</span>
+            </div>
+            <span class="brand-subtitle">FAST-NUCES Peer Mentorship</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="./find-tutor.html">Find Tutor</a>
+          <a class="nav-link is-active" href="./become-tutor.html">Become a Tutor</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn-ghost-nav" href="../index.html#login">Log in</a>
+        <a class="btn btn-primary btn-sm" href="../index.html#signup">Get Started</a>
+
+        <button class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation">
+          <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="../index.html">Home</a>
+        <a class="mobile-nav-link" href="./find-tutor.html">Find Tutor</a>
+        <a class="mobile-nav-link is-active" href="./become-tutor.html">Become a Tutor</a>
+
+        <div class="mobile-nav-actions">
+          <a class="btn btn-secondary btn-full" href="../index.html#login">Log in</a>
+          <a class="btn btn-primary btn-full" href="../index.html#signup">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE -->
+  <main class="apply-main">
+    <div class="apply-wrap">
+
+      <div class="apply-heading">
+        <h1>Become a Tutor</h1>
+        <p>Share your knowledge. Help others learn and grow.</p>
+      </div>
+
+      <section class="apply-card">
+
+        <form class="apply-form" id="tutor-application-form" novalidate>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">person</span>
+            <input id="full-name" name="fullName"
+              type="text" placeholder="Full Name" required>
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">mail</span>
+            <input id="email" name="email"
+              type="email" placeholder="Email Address" required>
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">call</span>
+            <input id="phone" name="phone"
+              type="tel" placeholder="Phone Number" required>
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">menu_book</span>
+            <select id="subjects" name="subjects" required>
+              <option value="">Subjects</option>
+              <option>Programming Fundamentals</option>
+              <option>Object-Oriented Programming</option>
+              <option>Applied Physics</option>
+              <option>Calculus</option>
+              <option>Linear Algebra</option>
+              <option>Database Systems</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">grade</span>
+            <select id="qualification" name="qualification" required>
+              <option value="">Qualification</option>
+              <option>Undergraduate Student</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's Degree</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">work</span>
+            <select id="experience" name="experience" required>
+              <option value="">Experience</option>
+              <option>No formal experience</option>
+              <option>Less than 1 year</option>
+              <option>1–2 years</option>
+              <option>3+ years</option>
+            </select>
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">attach_money</span>
+            <input id="hourly-rate" name="hourlyRate"
+              type="number" min="1"
+              placeholder="Hourly Rate (PKR)" required>
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon material-symbols-outlined">info</span>
+            <textarea id="about" name="about"
+              placeholder="About You" required></textarea>
+          </div>
+
+          <div class="upload-row">
+            <span class="input-icon material-symbols-outlined">cloud_upload</span>
+
+            <div class="upload-content">
+              <label class="upload-label" for="academic-proof">
+                Upload Academic Proof
+              </label>
+
+              <input id="academic-proof" name="academicProof"
+                type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+            </div>
+          </div>
+
+          <label class="terms-line">
+            <input id="terms" name="terms" type="checkbox" required>
+            <span>
+              I agree to the
+              <a href="./terms.html" target="_blank">terms and conditions</a>.
+            </span>
+          </label>
+
+          <div class="form-message" id="form-message" role="alert"></div>
+
+          <button class="submit-application" type="submit">
+            Submit Application
+          </button>
+
+        </form>
+
+        <!-- SUCCESS MESSAGE -->
+        <div class="success-panel" id="success-panel">
+
+          <div class="success-mark" aria-label="Success">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+          </div>
+
+          <h2>Application Submitted Successfully!</h2>
+
+          <p>
+            Thank you for applying to become a FASTutor mentor.
+            Your details are ready for review.
+          </p>
+
+          <a class="dashboard-link" href="../index.html">
+            Go to Dashboard
+          </a>
+
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="prototype-footer">
+      <strong>FASTutor</strong>
+      <span>|</span>
+      Help. Learn. Grow.
+      <span class="heart">♥</span>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    // Render Lucide icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // Mobile navigation
+    const menuButton = document.getElementById("mobile-menu-toggle");
+    const menuDrawer = document.getElementById("mobile-nav-drawer");
+    const menuIcon = document.getElementById("mobile-menu-icon");
+
+    if (menuButton && menuDrawer) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuDrawer.hidden;
+
+        menuDrawer.hidden = !isOpen;
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuIcon.textContent = isOpen ? "close" : "menu";
+      });
+    }
+
+    // Tutor application validation
+    const applicationForm =
+      document.getElementById("tutor-application-form");
+
+    const formMessage =
+      document.getElementById("form-message");
+
+    const successPanel =
+      document.getElementById("success-panel");
+
+    applicationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      formMessage.className = "form-message";
+      formMessage.textContent = "";
+
+      if (!applicationForm.checkValidity()) {
+        formMessage.textContent =
+          "Please fill all required fields and check your information.";
+
+        formMessage.classList.add("error");
+
+        const firstInvalid =
+          applicationForm.querySelector(":invalid");
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return;
+      }
+
+      const file =
+        document.getElementById("academic-proof").files[0];
+
+      if (file && file.size > 5 * 1024 * 1024) {
+        formMessage.textContent =
+          "Academic proof must be 5 MB or smaller.";
+
+        formMessage.classList.add("error");
+        return;
+      }
+
+      applicationForm.hidden = true;
+      successPanel.classList.add("show");
+    });
+  </script>
+
+</body>
+</html>

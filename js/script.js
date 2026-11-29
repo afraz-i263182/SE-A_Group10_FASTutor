@@ -85,10 +85,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  const applyTutorFilters = ({ scrollToResults = false } = {}) => {
-    const normalizedQuery = filterState.query.trim().toLowerCase();
+ 
+  const normalizeSearchText = (value) =>
+    String(value || "")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .replace(/\s+/g, " ");
+
+    const normalizedQuery = normalizeSearchText(filterState.query);
+    const queryTokens = normalizedQuery ? normalizedQuery.split(" ") : [];
     const selectedCampus = filterState.campus;
     let visibleCount = 0;
+
+    tutorCards.forEach((card) => {
+      const cardCampus = (card.dataset.campus || "").toLowerCase();
+
+      const searchableText = normalizeSearchText(
+        `${card.dataset.courses || ""} ${card.textContent}`
+      );
+
+      const compactSearchableText = searchableText.replace(/\s/g, "");
+
+      const matchesCampus =
+        selectedCampus === "all" ||
+        cardCampus === selectedCampus.toLowerCase();
+
+      const matchesQuery =
+        queryTokens.length === 0 ||
+        queryTokens.every(
+          (token) =>
+            searchableText.includes(token) ||
+            compactSearchableText.includes(token)
+        );
+
+      const isVisible = matchesCampus && matchesQuery;
+
 
     tutorCards.forEach((card) => {
       const cardCampus = (card.dataset.campus || "").toLowerCase();
@@ -528,6 +562,28 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       setBookingStep(3);
+    });
+  }
+
+  // --- Live Booking Email Validation ---
+  if (bookingEmail) {
+    bookingEmail.addEventListener("input", () => {
+      const emailVal = bookingEmail.value.trim();
+
+      if (isValidNuEmail(emailVal)) {
+        if (bookingEmailError) bookingEmailError.hidden = true;
+        bookingEmail.removeAttribute("aria-invalid");
+      } else if (emailVal.length > 0) {
+        if (bookingEmailError) {
+          bookingEmailError.textContent =
+            "Use your official FAST student email ending in @nu.edu.pk.";
+          bookingEmailError.hidden = false;
+        }
+        bookingEmail.setAttribute("aria-invalid", "true");
+      } else {
+        if (bookingEmailError) bookingEmailError.hidden = true;
+        bookingEmail.removeAttribute("aria-invalid");
+      }
     });
   }
 
