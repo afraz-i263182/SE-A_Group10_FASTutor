@@ -107,19 +107,6 @@
     }
   });
 
-  // Mobile navigation drawer toggle fallback (works alongside script.js)
-  const mobileToggle = document.getElementById('mobile-menu-toggle');
-  const mobileDrawer = document.getElementById('mobile-nav-drawer');
-  const mobileIcon = document.getElementById('mobile-menu-icon');
-  if (mobileToggle && mobileDrawer) {
-    mobileToggle.addEventListener('click', () => {
-      const isOpen = !mobileDrawer.hidden;
-      mobileDrawer.hidden = isOpen;
-      mobileToggle.setAttribute('aria-expanded', String(!isOpen));
-      if (mobileIcon) mobileIcon.textContent = !isOpen ? 'close' : 'menu';
-    });
-  }
-
   /* ========================================================================
      PAGE 1: STUDENT DASHBOARD (pages/dashboard.html)
      ======================================================================== */
