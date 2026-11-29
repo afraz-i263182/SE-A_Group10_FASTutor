@@ -61,7 +61,7 @@ The header, navigation bar and footer are shared by every page (`css/style.css` 
 | Terms / Privacy / Student Guidelines tabs with keyboard navigation and `?tab=` deep links | Interaction | Terms & Policies | Kashan Shah |
 | Custom 404 page with "Back to FASTutor" and "Go back" actions | Interaction | 404 Not Found | Kashan Shah |
 | Login and Sign Up tab switcher with URL parameter (`?mode=`) support | Interaction | Login & Sign Up | Amna Arshad|
-| Real-time client-side form validation (FAST email check, password strength, confirm-password match) and error messages | Forms & Input | Login & Sign Up | Amna |
+| Real-time client-side form validation (FAST email check, password strength, confirm-password match) and error messages | Forms & Input | Login & Sign Up | Amna Arshad |
 | Password visibility toggle (show/hide) and Student / Tutor role selector | Interaction | Login & Sign Up | Amna Arshad|
 | Persistent authenticated user session saved in `localStorage` with redirect feedback | Data & Display | Login & Sign Up | Amna Arshad |
 | Tutor directory search by name, course code, or topic with live result count and empty state | Data & Display | Book a Session | Amna Arshad |
