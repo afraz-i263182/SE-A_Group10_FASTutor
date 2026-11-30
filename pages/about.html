@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
   <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=arrow_forward,auto_stories,check_circle,close,groups,lock,mail,menu,payments,person,person_search,schedule,school,search,verified,verified_user&display=block"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=arrow_forward,auto_stories,check_circle,close,expand_more,groups,lock,mail,menu,payments,person,person_search,schedule,school,search,verified,verified_user&display=block"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../css/style.css" />
@@ -25,45 +25,175 @@
     <div class="container header-inner">
       <div class="header-left">
         <a class="brand-link" href="../index.html" aria-label="FASTutor home">
-          <div class="brand-crest"><span class="material-symbols-outlined brand-crest-icon">school</span></div>
+          <div class="brand-crest">
+            <span class="material-symbols-outlined brand-crest-icon" aria-hidden="true">school</span>
+          </div>
           <div class="brand-text">
-            <div class="brand-title-row"><span class="brand-name">FASTutor</span><span class="badge-verified-pill">Verified</span></div>
+            <div class="brand-title-row">
+              <span class="brand-name">FASTutor</span>
+              <span class="badge-verified-pill">Verified</span>
+            </div>
             <span class="brand-subtitle">FAST-NUCES Peer Mentorship</span>
           </div>
         </a>
-        <nav class="main-nav" id="main-nav">
-          <a class="nav-link" href="../index.html">Find Tutors</a>
-          <a class="nav-link nav-link--rush" href="./exam-rush.html">Exam Rush <span class="rush-dot"></span></a>
-          <a class="nav-link" href="./mock-exams.html">Practice</a>
-          <a class="nav-link" href="./study-tips.html">Study Tips</a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+          <a class="nav-link" href="./find-tutor.html">Find Tutors</a>
           <a class="nav-link" href="./book-session.html">Book a Session</a>
-          <a class="nav-link" href="./ask-question.html">Ask a Question</a>
-          <a class="nav-link" href="../index.html?modal=apply">Become a Tutor</a>
+          <a class="nav-link nav-link--rush" href="./exam-rush.html">
+            <span>Exam Rush</span>
+            <span class="ping-indicator" aria-hidden="true">
+              <span class="ping-ring"></span>
+              <span class="ping-dot"></span>
+            </span>
+          </a>
+          <a class="nav-link" href="./mock-exams.html">Practice</a>
+          <a class="nav-link" href="./study-resources.html">Resources</a>
+          <a class="nav-link" href="./study-tips.html">Study Tips</a>
+
+          <div class="nav-dropdown" data-nav-dropdown>
+            <button
+              class="nav-link nav-link--btn nav-dropdown-toggle is-active"
+              id="nav-more-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="nav-more-menu"
+            >
+              <span>More</span>
+              <span class="material-symbols-outlined nav-dropdown-chevron" aria-hidden="true">expand_more</span>
+            </button>
+            <div
+              class="nav-dropdown-menu"
+              id="nav-more-menu"
+              role="menu"
+              aria-labelledby="nav-more-toggle"
+              hidden
+            >
+              <div class="nav-dropdown-grid">
+                <div class="nav-dropdown-group">
+                  <div class="nav-dropdown-heading">More</div>
+                  <div class="nav-dropdown-list">
+                    <a class="nav-dropdown-link" role="menuitem" href="./ask-question.html">Ask a Question</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./group-sessions.html">Group Sessions &amp; Workshops</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./become_tutor.html">Become a Tutor</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./dashboard.html">Student Dashboard</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./tutor-dashboard.html">Tutor Dashboard</a>
+                    <a class="nav-dropdown-link is-active" aria-current="page" role="menuitem" href="./about.html">About &amp; How It Works</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./help-center.html">Help Center</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./terms.html">Terms &amp; Privacy</a>
+                  </div>
+                </div>
+                <div class="nav-dropdown-group">
+                  <div class="nav-dropdown-heading">All Pages</div>
+                  <div class="nav-dropdown-list">
+                    <a class="nav-dropdown-link" role="menuitem" href="../index.html">Home Page</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./find-tutor.html">Find Tutors</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./tutor-profile.html">Tutor Profiles</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./book-session.html">Book a Session</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./exam-rush.html">Exam Rush</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./mock-exams.html">Practice &amp; Mock Exams</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./study-resources.html">Study Resources Library</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./study-tips.html">Study Tips</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./auth.html">Sign Up &amp; Login</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./404.html">404 Page</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </nav>
       </div>
+
       <div class="header-actions">
-        <a class="btn-ghost-nav" href="../index.html?modal=login">Log in</a>
-        <a class="btn btn-primary btn-sm" href="../index.html?modal=signup">Get Started</a>
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
-          <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+        <div class="header-actions-group" id="nav-guest-actions">
+          <a class="btn-ghost-nav" href="./auth.html">Log in</a>
+          <a class="btn btn-primary btn-sm" href="./auth.html?mode=signup">Get Started</a>
+        </div>
+
+        <div class="nav-session-bar" id="nav-user-actions" hidden>
+          <span class="nav-user-pill" title="Signed-in FASTutor profile">
+            <span class="nav-user-avatar" id="nav-user-avatar" aria-hidden="true">F</span>
+            <span class="nav-user-name" id="nav-user-name">Student</span>
+          </span>
+          <a class="btn btn-secondary btn-sm nav-dashboard-btn" id="nav-dashboard-link" href="./dashboard.html">Dashboard</a>
+          <button class="nav-logout-btn" id="nav-logout-btn" type="button">Log out</button>
+        </div>
+
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="material-symbols-outlined" id="mobile-menu-icon" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
       <div class="container mobile-nav-inner">
-        <a class="mobile-nav-link" href="../index.html#best-tutors">Find Tutors</a>
-        <a class="mobile-nav-link mobile-nav-link--rush" href="../index.html#exam-rush">
-          <span>Exam Rush</span>
-          <span class="ping-indicator" aria-hidden="true"><span class="ping-ring"></span><span class="ping-dot"></span></span>
-        </a>
-        <a class="mobile-nav-link" href="./mock-exams.html">Practice</a>
-        <a class="mobile-nav-link" href="./study-tips.html">Study Tips</a>
-        <a class="mobile-nav-link" href="./book-session.html">Book a Session</a>
-        <a class="mobile-nav-link" href="./ask-question.html">Ask a Question</a>
-        <a class="mobile-nav-link" href="../index.html?modal=apply">Become a Tutor</a>
-        <div class="mobile-nav-actions">
-          <a class="btn btn-secondary btn-full" href="../index.html?modal=login">Log in</a>
-          <a class="btn btn-primary btn-full" href="../index.html?modal=signup">Get Started</a>
+        <div class="mobile-nav-groups">
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Learn</div>
+            <a class="mobile-nav-link" href="../index.html">Home Page</a>
+            <a class="mobile-nav-link" href="./book-session.html">Book a Session</a>
+            <a class="mobile-nav-link mobile-nav-link--rush" href="./exam-rush.html">
+              <span>Exam Rush</span>
+              <span class="ping-indicator" aria-hidden="true">
+                <span class="ping-ring"></span>
+                <span class="ping-dot"></span>
+              </span>
+            </a>
+            <a class="mobile-nav-link" href="./mock-exams.html">Practice &amp; Mock Exams</a>
+            <a class="mobile-nav-link" href="./study-resources.html">Study Resources Library</a>
+            <a class="mobile-nav-link" href="./group-sessions.html">Group Sessions &amp; Workshops</a>
+            <a class="mobile-nav-link" href="./study-tips.html">Study Tips</a>
+            <a class="mobile-nav-link" href="./ask-question.html">Ask a Question</a>
+          </div>
+
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Tutors</div>
+            <a class="mobile-nav-link" href="./find-tutor.html">Find Tutors</a>
+            <a class="mobile-nav-link" href="./tutor-profile.html">Tutor Profiles</a>
+            <a class="mobile-nav-link" href="./become_tutor.html">Become a Tutor</a>
+            <a class="mobile-nav-link" href="./tutor-dashboard.html">Tutor Dashboard</a>
+          </div>
+
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Account</div>
+            <a class="mobile-nav-link" href="./dashboard.html">Student Dashboard</a>
+            <a class="mobile-nav-link" href="./auth.html">Sign Up &amp; Login</a>
+          </div>
+
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Help</div>
+            <a class="mobile-nav-link is-active" aria-current="page" href="./about.html">About &amp; How It Works</a>
+            <a class="mobile-nav-link" href="./help-center.html">Help Center</a>
+            <a class="mobile-nav-link" href="./terms.html">Terms &amp; Privacy</a>
+            <a class="mobile-nav-link" href="./404.html">404 Page</a>
+          </div>
+        </div>
+
+        <div class="mobile-nav-actions" id="mobile-guest-actions">
+          <a class="btn btn-secondary btn-full" href="./auth.html">Log in</a>
+          <a class="btn btn-primary btn-full" href="./auth.html?mode=signup">Get Started</a>
+        </div>
+
+        <div class="mobile-nav-actions" id="mobile-user-actions" hidden>
+          <div class="mobile-session-card">
+            <div class="mobile-session-info">
+              <div class="mobile-session-name" id="mobile-user-name">Student</div>
+              <div class="mobile-session-role" id="mobile-user-role">Verified FAST Student</div>
+            </div>
+            <div class="mobile-session-btns">
+              <a class="btn btn-primary btn-xs" id="mobile-dashboard-link" href="./dashboard.html">Dashboard</a>
+              <button class="btn btn-secondary btn-xs" id="mobile-logout-btn" type="button">Log out</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -87,7 +217,7 @@
           </p>
           <div class="about-hero-actions">
             <a class="btn btn-primary btn-lg" href="../index.html#best-tutors">Find a Mentor</a>
-            <a class="btn btn-secondary btn-lg" href="../index.html?modal=apply">Apply as Tutor</a>
+            <a class="btn btn-secondary btn-lg" href="./become_tutor.html">Apply as Tutor</a>
           </div>
         </div>
 
@@ -190,7 +320,7 @@
               <span class="route-note"><span class="material-symbols-outlined" aria-hidden="true">payments</span>Weekly SadaPay / IBAN payout</span>
             </li>
           </ol>
-          <a class="link-arrow route-link" href="../index.html?modal=apply">
+          <a class="link-arrow route-link" href="./become_tutor.html">
             <span>Apply as a tutor</span>
             <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
           </a>
@@ -323,7 +453,7 @@
           </div>
           <div class="closing-cta-actions">
             <a class="btn btn-amber btn-lg" href="../index.html#best-tutors">Browse Verified Tutors</a>
-            <a class="btn btn-glass btn-lg" href="../index.html?modal=apply">Become a Tutor</a>
+            <a class="btn btn-glass btn-lg" href="./become_tutor.html">Become a Tutor</a>
           </div>
         </div>
       </div>
@@ -333,45 +463,77 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-grid footer-grid--3">
+      <div class="footer-grid">
         <div class="footer-brand-col">
           <div class="footer-brand-row">
-            <div class="footer-crest"><span class="material-symbols-outlined">school</span></div>
+            <div class="footer-crest">
+              <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            </div>
             <span class="footer-brand-name">FASTutor</span>
           </div>
-          <p class="footer-tagline">Learn from seniors who've aced it. Verified peer mentorship built for FAST-NUCES students.</p>
+          <p class="footer-tagline">
+            Learn from seniors who've aced it. Verified peer mentorship built for FAST-NUCES students.
+          </p>
         </div>
+
         <div class="footer-col">
           <span class="footer-col-title">Explore</span>
           <ul class="footer-links">
-            <li><a class="footer-link" href="../index.html#best-tutors">Find Tutors</a></li>
-            <li><a class="footer-link" href="../index.html#exam-rush">Exam Rush</a></li>
-            <li><a class="footer-link" href="../index.html#exam-rush">Group Sessions</a></li>
+            <li><a class="footer-link" href="../index.html">Home Page</a></li>
+            <li><a class="footer-link" href="./find-tutor.html">Find Tutors</a></li>
+            <li><a class="footer-link" href="./exam-rush.html">Exam Rush</a></li>
+            <li><a class="footer-link" href="./group-sessions.html">Group Sessions &amp; Workshops</a></li>
             <li><a class="footer-link" href="./study-tips.html">Study Tips</a></li>
-            <li><a class="footer-link" href="./about.html">About &amp; How it Works</a></li>
           </ul>
         </div>
+
         <div class="footer-col">
-          <span class="footer-col-title">Trust &amp; Policies</span>
+          <span class="footer-col-title">Students</span>
           <ul class="footer-links">
+            <li><a class="footer-link" href="./book-session.html">Book a Session</a></li>
+            <li><a class="footer-link" href="./mock-exams.html">Practice &amp; Mock Exams</a></li>
+            <li><a class="footer-link" href="./study-resources.html">Study Resources Library</a></li>
+            <li><a class="footer-link" href="./ask-question.html">Ask a Question</a></li>
+            <li><a class="footer-link" href="./dashboard.html">Student Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">Tutors</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="./tutor-profile.html">Tutor Profiles</a></li>
+            <li><a class="footer-link" href="./become_tutor.html">Become a Tutor</a></li>
+            <li><a class="footer-link" href="./tutor-dashboard.html">Tutor Dashboard</a></li>
+            <li><a class="footer-link" href="./auth.html">Sign Up &amp; Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">Help &amp; Policies</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="./about.html">About &amp; How It Works</a></li>
+            <li><a class="footer-link" href="./help-center.html">Help Center</a></li>
             <li><a class="footer-link" href="./terms.html">Terms of Service</a></li>
             <li><a class="footer-link" href="./terms.html?tab=privacy">Privacy Policy</a></li>
             <li><a class="footer-link" href="./terms.html?tab=community">Student Guidelines</a></li>
-            <li><a class="footer-link" href="./help-center.html">Help Center</a></li>
           </ul>
         </div>
       </div>
+
       <div class="footer-bottom">
         <span>© 2026 FASTutor. Built for the FAST-NUCES student community. Not affiliated with FAST-NUCES administration.</span>
         <div class="footer-legal-links">
-          <a href="./terms.html">Terms of Service</a><span aria-hidden="true">•</span>
-          <a href="./terms.html?tab=privacy">Privacy Policy</a><span aria-hidden="true">•</span>
+          <a href="./terms.html">Terms of Service</a>
+          <span aria-hidden="true">•</span>
+          <a href="./terms.html?tab=privacy">Privacy Policy</a>
+          <span aria-hidden="true">•</span>
           <a href="./terms.html?tab=community">Student Guidelines</a>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="../js/nav.js"></script>
   <script src="../js/script.js"></script>
   <script src="../js/about.js"></script>
 </body>
