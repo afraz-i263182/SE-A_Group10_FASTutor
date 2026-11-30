@@ -4,53 +4,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------------------------------------------------------
-     1. Sticky Header Elevation & Mobile Navigation Menu
-     ------------------------------------------------------------------------ */
-  const siteHeader = document.getElementById("site-header");
-  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
-  const mobileMenuIcon = document.getElementById("mobile-menu-icon");
-  const mobileNavDrawer = document.getElementById("mobile-nav-drawer");
-  const allNavLinks = document.querySelectorAll("[data-nav]");
-
-  const updateHeaderScroll = () => {
-    if (!siteHeader) return;
-    siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
-  };
-
-  window.addEventListener("scroll", updateHeaderScroll, { passive: true });
-  updateHeaderScroll();
-
-  const setMobileMenuOpen = (isOpen) => {
-    if (!mobileMenuToggle || !mobileNavDrawer || !mobileMenuIcon) return;
-    mobileNavDrawer.hidden = !isOpen;
-    mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
-    mobileMenuIcon.textContent = isOpen ? "close" : "menu";
-  };
-
-  if (mobileMenuToggle) {
-    mobileMenuToggle.addEventListener("click", () => {
-      const currentlyOpen = !mobileNavDrawer.hidden;
-      setMobileMenuOpen(!currentlyOpen);
-    });
-  }
-
-  allNavLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      const targetKey = link.dataset.nav;
-      allNavLinks.forEach((item) => {
-        const active = item.dataset.nav === targetKey;
-        item.classList.toggle("is-active", active);
-        if (active) {
-          item.setAttribute("aria-current", "page");
-        } else {
-          item.removeAttribute("aria-current");
-        }
-      });
-      setMobileMenuOpen(false);
-    });
-  });
-
-  /* ------------------------------------------------------------------------
      2. Search Console, Course Cards & Campus Tutor Filtering
      ------------------------------------------------------------------------ */
   const heroSearchForm = document.getElementById("hero-search-form");
@@ -345,8 +298,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalBackdrop = document.getElementById("modal-backdrop");
   const allModals = document.querySelectorAll(".modal-dialog");
   const bookingModal = document.getElementById("booking-modal");
-  const applyModal = document.getElementById("apply-modal");
-  const authModal = document.getElementById("auth-modal");
 
   let lastFocusedElement = null;
 
@@ -389,7 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (modalBackdrop && !modalBackdrop.hidden) closeAllModals();
-      if (mobileNavDrawer && !mobileNavDrawer.hidden) setMobileMenuOpen(false);
+      window.FASTutorNav?.closeMenu();
     }
   });
 
@@ -470,7 +421,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-book-tutor]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      setMobileMenuOpen(false);
+      window.FASTutorNav?.closeMenu();
       if (bookingForm) bookingForm.reset();
       if (bookingEmailError) bookingEmailError.hidden = true;
 
@@ -565,183 +516,5 @@ document.addEventListener("DOMContentLoaded", () => {
         bookingEmail.removeAttribute("aria-invalid");
       }
     });
-  }
-
-  // --- Tutor Application Modal ---
-  const applyForm = document.getElementById("apply-form");
-  const applySuccess = document.getElementById("apply-success");
-
-  document.querySelectorAll("[data-open-apply]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setMobileMenuOpen(false);
-      if (applyForm) applyForm.reset();
-      if (applySuccess) applySuccess.hidden = true;
-      document.querySelectorAll("#apply-form .form-error").forEach((el) => {
-        el.hidden = true;
-      });
-      openModal(applyModal);
-    });
-  });
-
-  if (applyForm) {
-    applyForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      document.querySelectorAll("#apply-form .form-error").forEach((el) => {
-        el.hidden = true;
-      });
-      if (applySuccess) applySuccess.hidden = true;
-
-      const nameVal = document.getElementById("apply-name")?.value.trim() || "";
-      const emailVal = document.getElementById("apply-email")?.value.trim() || "";
-      const cgpaVal = parseFloat(document.getElementById("apply-cgpa")?.value || "0");
-      const coursesVal = document.getElementById("apply-courses")?.value.trim() || "";
-
-      let valid = true;
-
-      if (nameVal.length < 2) {
-        const err = document.getElementById("apply-name-error");
-        if (err) {
-          err.textContent = "Please enter your full name as listed on Flex.";
-          err.hidden = false;
-        }
-        valid = false;
-      }
-
-      if (!isValidNuEmail(emailVal)) {
-        const err = document.getElementById("apply-email-error");
-        if (err) {
-          err.textContent = "A valid @nu.edu.pk student email is required.";
-          err.hidden = false;
-        }
-        valid = false;
-      }
-
-      if (Number.isNaN(cgpaVal) || cgpaVal < 3.2 || cgpaVal > 4.0) {
-        const err = document.getElementById("apply-cgpa-error");
-        if (err) {
-          err.textContent = "Tutor eligibility requires a verified CGPA between 3.20 and 4.00.";
-          err.hidden = false;
-        }
-        valid = false;
-      }
-
-      if (coursesVal.length < 3) {
-        const err = document.getElementById("apply-courses-error");
-        if (err) {
-          err.textContent = "List at least one course where you earned an A or A- grade.";
-          err.hidden = false;
-        }
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      if (applySuccess) {
-        applySuccess.textContent = `Application received for ${nameVal} (CGPA ${cgpaVal.toFixed(
-          2
-        )}). Check ${emailVal} for your Flex transcript verification link.`;
-        applySuccess.hidden = false;
-      }
-    });
-  }
-
-  // --- Auth Modal (Log in / Get Started) ---
-  const authForm = document.getElementById("auth-form");
-  const authTabs = document.querySelectorAll("[data-auth-tab]");
-  const authModalTitle = document.getElementById("auth-modal-title");
-  const authNameGroup = document.getElementById("auth-name-group");
-  const authSubmitBtn = document.getElementById("auth-submit-btn");
-  const authSuccess = document.getElementById("auth-success");
-
-  let authMode = "login";
-
-  const setAuthMode = (mode) => {
-    authMode = mode;
-    authTabs.forEach((tab) => {
-      tab.classList.toggle("is-active", tab.dataset.authTab === mode);
-    });
-    if (authNameGroup) authNameGroup.hidden = mode !== "signup";
-    if (authModalTitle) {
-      authModalTitle.textContent =
-        mode === "signup" ? "Join the FASTutor Network" : "Welcome back, FASTian";
-    }
-    if (authSubmitBtn) {
-      authSubmitBtn.textContent =
-        mode === "signup" ? "Create Verified Account" : "Log in to FASTutor";
-    }
-    if (authSuccess) authSuccess.hidden = true;
-    document.querySelectorAll("#auth-form .form-error").forEach((el) => {
-      el.hidden = true;
-    });
-  };
-
-  authTabs.forEach((tab) => {
-    tab.addEventListener("click", () => setAuthMode(tab.dataset.authTab || "login"));
-  });
-
-  document.querySelectorAll("[data-open-auth]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setMobileMenuOpen(false);
-      if (authForm) authForm.reset();
-      setAuthMode(btn.dataset.openAuth || "login");
-      openModal(authModal);
-    });
-  });
-
-  if (authForm) {
-    authForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      document.querySelectorAll("#auth-form .form-error").forEach((el) => {
-        el.hidden = true;
-      });
-      if (authSuccess) authSuccess.hidden = true;
-
-      const emailVal = document.getElementById("auth-email")?.value.trim() || "";
-      const passVal = document.getElementById("auth-password")?.value || "";
-
-      let valid = true;
-      if (!isValidNuEmail(emailVal)) {
-        const err = document.getElementById("auth-email-error");
-        if (err) {
-          err.textContent = "Use your university @nu.edu.pk address.";
-          err.hidden = false;
-        }
-        valid = false;
-      }
-
-      if (passVal.length < 6) {
-        const err = document.getElementById("auth-password-error");
-        if (err) {
-          err.textContent = "Password must be at least 6 characters.";
-          err.hidden = false;
-        }
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      if (authSuccess) {
-        authSuccess.textContent =
-          authMode === "signup"
-            ? `Verification link sent to ${emailVal}. Confirm your Nu-ID to unlock instant tutor booking.`
-            : `Signed in as ${emailVal}. Redirecting to your FASTutor student dashboard...`;
-        authSuccess.hidden = false;
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Deep-Link Modal Opening From Other Pages (?modal=apply|login|signup)
-     ------------------------------------------------------------------------ */
-  const requestedModal = new URLSearchParams(window.location.search).get("modal");
-  if (requestedModal === "apply" && applyModal) {
-    openModal(applyModal);
-  } else if ((requestedModal === "login" || requestedModal === "signup") && authModal) {
-    setAuthMode(requestedModal);
-    openModal(authModal);
-  }
-  if (requestedModal && window.history?.replaceState) {
-    const cleanUrl = `${window.location.pathname}${window.location.hash}`;
-    window.history.replaceState({}, document.title, cleanUrl);
   }
 });

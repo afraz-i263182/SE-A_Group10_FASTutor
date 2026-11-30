@@ -11,19 +11,19 @@
     rel="stylesheet"
   />
   <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=account_balance_wallet,arrow_forward,arrow_right_alt,auto_stories,check_circle,close,expand_more,groups,lock,meeting_room,menu,payments,person_search,schedule,school,search,star,tune,verified,verified_user&display=block"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,500,0..1&icon_names=account_balance_wallet,arrow_forward,arrow_right_alt,auto_stories,bolt,calendar_month,check_circle,close,dashboard,expand_more,forum,gavel,groups,info,lightbulb,lock,meeting_room,menu,payments,person_search,quiz,schedule,school,search,star,support_agent,tune,verified,verified_user&display=block"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-  <!-- ==================== 1. HEADER ==================== -->
+  <!-- ==================== HEADER ==================== -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <div class="header-left">
-        <a class="brand-link" data-nav="find-tutors" href="#find-tutors">
+        <a class="brand-link" href="./index.html" aria-label="FASTutor home" aria-current="page">
           <div class="brand-crest">
-            <span class="material-symbols-outlined brand-crest-icon">school</span>
+            <span class="material-symbols-outlined brand-crest-icon" aria-hidden="true">school</span>
           </div>
           <div class="brand-text">
             <div class="brand-title-row">
@@ -34,9 +34,10 @@
           </div>
         </a>
 
-        <nav class="main-nav" aria-label="Primary Navigation">
-          <a aria-current="page" class="nav-link is-active" data-nav="find-tutors" href="#best-tutors">Find Tutors</a>
-          <a class="nav-link nav-link--rush" data-nav="exam-rush" href="./pages/exam-rush.html">
+        <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+          <a class="nav-link" href="./pages/find-tutor.html">Find Tutors</a>
+          <a class="nav-link" href="./pages/book-session.html">Book a Session</a>
+          <a class="nav-link nav-link--rush" href="./pages/exam-rush.html">
             <span>Exam Rush</span>
             <span class="ping-indicator" aria-hidden="true">
               <span class="ping-ring"></span>
@@ -44,16 +45,78 @@
             </span>
           </a>
           <a class="nav-link" href="./pages/mock-exams.html">Practice</a>
+          <a class="nav-link" href="./pages/study-resources.html">Resources</a>
           <a class="nav-link" href="./pages/study-tips.html">Study Tips</a>
-          <a class="nav-link" href="./pages/book-session.html">Book a Session</a>
-          <a class="nav-link" href="./pages/ask-question.html">Ask a Question</a>
-          <button class="nav-link nav-link--btn" data-open-apply type="button">Become a Tutor</button>
+
+          <div class="nav-dropdown" data-nav-dropdown>
+            <button
+              class="nav-link nav-link--btn nav-dropdown-toggle"
+              id="nav-more-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="nav-more-menu"
+            >
+              <span>More</span>
+              <span class="material-symbols-outlined nav-dropdown-chevron" aria-hidden="true">expand_more</span>
+            </button>
+            <div
+              class="nav-dropdown-menu"
+              id="nav-more-menu"
+              role="menu"
+              aria-labelledby="nav-more-toggle"
+              hidden
+            >
+              <div class="nav-dropdown-grid">
+                <div class="nav-dropdown-group">
+                  <div class="nav-dropdown-heading">More</div>
+                  <div class="nav-dropdown-list">
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/ask-question.html">Ask a Question</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/group-sessions.html">Group Sessions &amp; Workshops</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/become_tutor.html">Become a Tutor</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/dashboard.html">Student Dashboard</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/tutor-dashboard.html">Tutor Dashboard</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/about.html">About &amp; How It Works</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/help-center.html">Help Center</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/terms.html">Terms &amp; Privacy</a>
+                  </div>
+                </div>
+                <div class="nav-dropdown-group">
+                  <div class="nav-dropdown-heading">All Pages</div>
+                  <div class="nav-dropdown-list">
+                    <a class="nav-dropdown-link is-active" aria-current="page" role="menuitem" href="./index.html">Home Page</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/find-tutor.html">Find Tutors</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/tutor-profile.html">Tutor Profiles</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/book-session.html">Book a Session</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/exam-rush.html">Exam Rush</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/mock-exams.html">Practice &amp; Mock Exams</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/study-resources.html">Study Resources Library</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/study-tips.html">Study Tips</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/auth.html">Sign Up &amp; Login</a>
+                    <a class="nav-dropdown-link" role="menuitem" href="./pages/404.html">404 Page</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </nav>
       </div>
 
       <div class="header-actions">
-        <a class="btn-ghost-nav" href="./pages/auth.html">Log in</a>
-        <a class="btn btn-primary btn-sm" href="./pages/auth.html?mode=signup">Get Started</a>
+        <div class="header-actions-group" id="nav-guest-actions">
+          <a class="btn-ghost-nav" href="./pages/auth.html">Log in</a>
+          <a class="btn btn-primary btn-sm" href="./pages/auth.html?mode=signup">Get Started</a>
+        </div>
+
+        <div class="nav-session-bar" id="nav-user-actions" hidden>
+          <span class="nav-user-pill" title="Signed-in FASTutor profile">
+            <span class="nav-user-avatar" id="nav-user-avatar" aria-hidden="true">F</span>
+            <span class="nav-user-name" id="nav-user-name">Student</span>
+          </span>
+          <a class="btn btn-secondary btn-sm nav-dashboard-btn" id="nav-dashboard-link" href="./pages/dashboard.html">Dashboard</a>
+          <button class="nav-logout-btn" id="nav-logout-btn" type="button">Log out</button>
+        </div>
+
         <button
           class="mobile-menu-btn"
           id="mobile-menu-toggle"
@@ -62,7 +125,7 @@
           aria-controls="mobile-nav-drawer"
           aria-label="Toggle navigation menu"
         >
-          <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+          <span class="material-symbols-outlined" id="mobile-menu-icon" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
@@ -70,22 +133,64 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
       <div class="container mobile-nav-inner">
-        <a class="mobile-nav-link is-active" data-nav="find-tutors" href="#best-tutors">Find Tutors</a>
-        <a class="mobile-nav-link mobile-nav-link--rush" data-nav="exam-rush" href="./pages/exam-rush.html">
-          <span>Exam Rush</span>
-          <span class="ping-indicator" aria-hidden="true">
-            <span class="ping-ring"></span>
-            <span class="ping-dot"></span>
-          </span>
-        </a>
-        <a class="mobile-nav-link" href="./pages/mock-exams.html">Practice</a>
-        <a class="mobile-nav-link" href="./pages/study-tips.html">Study Tips</a>
-        <a class="mobile-nav-link" href="./pages/book-session.html">Book a Session</a>
-        <a class="mobile-nav-link" href="./pages/ask-question.html">Ask a Question</a>
-        <button class="mobile-nav-link mobile-nav-link--btn" data-open-apply type="button">Become a Tutor</button>
-        <div class="mobile-nav-actions">
-          <button class="btn btn-secondary btn-full" data-open-auth="login" type="button">Log in</button>
-          <button class="btn btn-primary btn-full" data-open-auth="signup" type="button">Get Started</button>
+        <div class="mobile-nav-groups">
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Learn</div>
+            <a class="mobile-nav-link is-active" aria-current="page" href="./index.html">Home Page</a>
+            <a class="mobile-nav-link" href="./pages/book-session.html">Book a Session</a>
+            <a class="mobile-nav-link mobile-nav-link--rush" href="./pages/exam-rush.html">
+              <span>Exam Rush</span>
+              <span class="ping-indicator" aria-hidden="true">
+                <span class="ping-ring"></span>
+                <span class="ping-dot"></span>
+              </span>
+            </a>
+            <a class="mobile-nav-link" href="./pages/mock-exams.html">Practice &amp; Mock Exams</a>
+            <a class="mobile-nav-link" href="./pages/study-resources.html">Study Resources Library</a>
+            <a class="mobile-nav-link" href="./pages/group-sessions.html">Group Sessions &amp; Workshops</a>
+            <a class="mobile-nav-link" href="./pages/study-tips.html">Study Tips</a>
+            <a class="mobile-nav-link" href="./pages/ask-question.html">Ask a Question</a>
+          </div>
+
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Tutors</div>
+            <a class="mobile-nav-link" href="./pages/find-tutor.html">Find Tutors</a>
+            <a class="mobile-nav-link" href="./pages/tutor-profile.html">Tutor Profiles</a>
+            <a class="mobile-nav-link" href="./pages/become_tutor.html">Become a Tutor</a>
+            <a class="mobile-nav-link" href="./pages/tutor-dashboard.html">Tutor Dashboard</a>
+          </div>
+
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Account</div>
+            <a class="mobile-nav-link" href="./pages/dashboard.html">Student Dashboard</a>
+            <a class="mobile-nav-link" href="./pages/auth.html">Sign Up &amp; Login</a>
+          </div>
+
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-group-title">Help</div>
+            <a class="mobile-nav-link" href="./pages/about.html">About &amp; How It Works</a>
+            <a class="mobile-nav-link" href="./pages/help-center.html">Help Center</a>
+            <a class="mobile-nav-link" href="./pages/terms.html">Terms &amp; Privacy</a>
+            <a class="mobile-nav-link" href="./pages/404.html">404 Page</a>
+          </div>
+        </div>
+
+        <div class="mobile-nav-actions" id="mobile-guest-actions">
+          <a class="btn btn-secondary btn-full" href="./pages/auth.html">Log in</a>
+          <a class="btn btn-primary btn-full" href="./pages/auth.html?mode=signup">Get Started</a>
+        </div>
+
+        <div class="mobile-nav-actions" id="mobile-user-actions" hidden>
+          <div class="mobile-session-card">
+            <div class="mobile-session-info">
+              <div class="mobile-session-name" id="mobile-user-name">Student</div>
+              <div class="mobile-session-role" id="mobile-user-role">Verified FAST Student</div>
+            </div>
+            <div class="mobile-session-btns">
+              <a class="btn btn-primary btn-xs" id="mobile-dashboard-link" href="./pages/dashboard.html">Dashboard</a>
+              <button class="btn btn-secondary btn-xs" id="mobile-logout-btn" type="button">Log out</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -218,16 +323,10 @@
                   <span class="fee-amount">PKR 850</span>
                   <span class="fee-unit">/hr</span>
                 </div>
-                <button
-                  class="btn btn-primary btn-md"
-                  data-book-tutor="Ahmed Khan"
-                  data-book-rate="PKR 850/hr"
-                  data-book-campus="Islamabad"
-                  data-book-course="CS-2001 Data Structures & Algorithms"
-                  type="button" onclick="window.location.href='./pages/book-session.html'"
-                >
-                  Book Session
-                </button>
+                <div class="showcase-actions">
+                  <a class="tutor-profile-link" href="./pages/tutor-profile.html?id=tutor-ahmed">View profile</a>
+                  <a class="btn btn-primary btn-md" href="./pages/book-session.html?tutor=tutor-ahmed">Book Session</a>
+                </div>
               </div>
             </article>
           </div>
@@ -747,16 +846,10 @@
                 <span class="rate-value">PKR 750</span>
                 <span class="rate-unit">/hr</span>
               </div>
-              <button
-                class="btn btn-primary btn-xs"
-                data-book-tutor="Hamza Tariq"
-                data-book-rate="PKR 750/hr"
-                data-book-campus="Islamabad"
-                data-book-course="CS-1002 Programming Fundamentals"
-                type="button" onclick="window.location.href='./pages/book-session.html'"
-              >
-                Book Session
-              </button>
+              <div class="tutor-card-actions">
+                <a class="tutor-profile-link" href="./pages/tutor-profile.html?id=tutor-hamza">View profile</a>
+                <a class="btn btn-primary btn-xs" href="./pages/book-session.html?tutor=tutor-hamza">Book Session</a>
+              </div>
             </div>
           </article>
 
@@ -799,16 +892,10 @@
                 <span class="rate-value">PKR 850</span>
                 <span class="rate-unit">/hr</span>
               </div>
-              <button
-                class="btn btn-primary btn-xs"
-                data-book-tutor="Ayesha Noor"
-                data-book-rate="PKR 850/hr"
-                data-book-campus="Lahore"
-                data-book-course="CS-2001 Data Structures & Algorithms"
-                type="button" onclick="window.location.href='./pages/book-session.html'"
-              >
-                Book Session
-              </button>
+              <div class="tutor-card-actions">
+                <a class="tutor-profile-link" href="./pages/tutor-profile.html?id=tutor-ayesha">View profile</a>
+                <a class="btn btn-primary btn-xs" href="./pages/book-session.html?tutor=tutor-ayesha">Book Session</a>
+              </div>
             </div>
           </article>
 
@@ -851,16 +938,10 @@
                 <span class="rate-value">PKR 800</span>
                 <span class="rate-unit">/hr</span>
               </div>
-              <button
-                class="btn btn-primary btn-xs"
-                data-book-tutor="Mahnoor Fatima"
-                data-book-rate="PKR 800/hr"
-                data-book-campus="Karachi"
-                data-book-course="CS-2002 Object-Oriented Programming"
-                type="button" onclick="window.location.href='./pages/book-session.html'"
-              >
-                Book Session
-              </button>
+              <div class="tutor-card-actions">
+                <a class="tutor-profile-link" href="./pages/tutor-profile.html?id=tutor-mahnoor">View profile</a>
+                <a class="btn btn-primary btn-xs" href="./pages/book-session.html?tutor=tutor-mahnoor">Book Session</a>
+              </div>
             </div>
           </article>
         </div>
@@ -953,21 +1034,309 @@
           </div>
           <div class="closing-cta-actions">
             <a class="btn btn-amber btn-lg" href="#best-tutors">Find Your Course Tutor Now</a>
-            <button class="btn btn-glass btn-lg" data-open-apply type="button">Become a Tutor</button>
+            <a class="btn btn-glass btn-lg" href="./pages/become_tutor.html">Become a Tutor</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12. EXPLORE FASTUTOR ==================== -->
+    <section class="section section--surface section--border-top" id="explore-fastutor">
+      <div class="container">
+        <div class="section-header-center">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot eybrow-dot--sm"></span>
+            <span class="eyebrow-text eyebrow-text--sm">Complete Platform Directory</span>
+          </div>
+          <h2 class="section-title section-title--lg">Explore FASTutor</h2>
+          <p class="section-subtitle max-w-xl">
+            Jump directly to any tool, dashboard, study repository, or policy page across the FAST-NUCES mentorship network.
+          </p>
+        </div>
+
+        <div class="explore-grid">
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box">
+                <span class="material-symbols-outlined" aria-hidden="true">person_search</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Find Tutors</h3>
+                <p class="explore-desc">Search and filter verified senior mentors by course, price, and rating.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/find-tutor.html">
+                <span>Open Find Tutors</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Book a Session</h3>
+                <p class="explore-desc">Pick a mentor, select an available time slot, and reserve 1-on-1 coaching.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/book-session.html">
+                <span>Book a Session</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--slate">
+                <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Tutor Profiles</h3>
+                <p class="explore-desc">Inspect senior qualifications, verified subjects, availability, and reviews.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/tutor-profile.html">
+                <span>View Tutor Profiles</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box">
+                <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Student Dashboard</h3>
+                <p class="explore-desc">Track upcoming sessions, rate completed mentors, and manage saved tutors.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/dashboard.html">
+                <span>Open Student Dashboard</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--slate">
+                <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Tutor Dashboard</h3>
+                <p class="explore-desc">Manage session requests, weekly availability, payouts, and student reviews.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/tutor-dashboard.html">
+                <span>Open Tutor Dashboard</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box">
+                <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Study Resources Library</h3>
+                <p class="explore-desc">Browse course notes, cheat sheets, and practice sheets shared by seniors.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/study-resources.html">
+                <span>Browse Library</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--amber">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Group Sessions &amp; Workshops</h3>
+                <p class="explore-desc">Join affordable peer cohorts and past-paper workshops with batchmates.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/group-sessions.html">
+                <span>Explore Workshops</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box">
+                <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Practice &amp; Mock Exams</h3>
+                <p class="explore-desc">Test your readiness with timed sessional and final practice quizzes.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/mock-exams.html">
+                <span>Start Practice</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--amber">
+                <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Exam Rush</h3>
+                <p class="explore-desc">Reserve last-minute standby slots and late-night sessional revision hubs.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/exam-rush.html">
+                <span>Enter Exam Rush</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box">
+                <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Study Tips</h3>
+                <p class="explore-desc">Read semester survival guides, GPA strategies, and coding lab tips.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/study-tips.html">
+                <span>Read Study Tips</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--slate">
+                <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Ask a Question</h3>
+                <p class="explore-desc">Post conceptual doubts or debugging issues and get hints from seniors.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/ask-question.html">
+                <span>Open Q&amp;A Board</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--amber">
+                <span class="material-symbols-outlined" aria-hidden="true">school</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Become a Tutor</h3>
+                <p class="explore-desc">Submit your application and Flex grade proof to mentor juniors and earn.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/become_tutor.html">
+                <span>Apply as Tutor</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box">
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+              </div>
+              <div>
+                <h3 class="explore-title">How It Works &amp; About</h3>
+                <p class="explore-desc">Learn how transcript verification, booking, and peer mentoring work.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/about.html">
+                <span>Learn More</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--slate">
+                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Help Center</h3>
+                <p class="explore-desc">Browse FAQs, campus safety tips, and student support contact options.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/help-center.html">
+                <span>Visit Help Center</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="explore-card">
+            <div class="explore-card-top">
+              <div class="explore-icon-box explore-icon-box--slate">
+                <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+              </div>
+              <div>
+                <h3 class="explore-title">Terms &amp; Privacy</h3>
+                <p class="explore-desc">Review FASTutor terms of service, privacy policy, and student guidelines.</p>
+              </div>
+            </div>
+            <div class="explore-card-footer">
+              <a class="link-arrow" href="./pages/terms.html">
+                <span>Read Policies</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-grid footer-grid--3">
-        <!-- Brand Column -->
+      <div class="footer-grid">
         <div class="footer-brand-col">
           <div class="footer-brand-row">
             <div class="footer-crest">
-              <span class="material-symbols-outlined">school</span>
+              <span class="material-symbols-outlined" aria-hidden="true">school</span>
             </div>
             <span class="footer-brand-name">FASTutor</span>
           </div>
@@ -976,34 +1345,52 @@
           </p>
         </div>
 
-        <!-- Navigation Column -->
         <div class="footer-col">
           <span class="footer-col-title">Explore</span>
           <ul class="footer-links">
-            <li><a class="footer-link" href="#best-tutors">Find Tutors</a></li>
-            <li><a class="footer-link" href="#exam-rush">Exam Rush</a></li>
-            <li><a class="footer-link" href="#exam-rush">Group Sessions</a></li>
+            <li><a class="footer-link" href="./index.html">Home Page</a></li>
+            <li><a class="footer-link" href="./pages/find-tutor.html">Find Tutors</a></li>
+            <li><a class="footer-link" href="./pages/exam-rush.html">Exam Rush</a></li>
+            <li><a class="footer-link" href="./pages/group-sessions.html">Group Sessions &amp; Workshops</a></li>
             <li><a class="footer-link" href="./pages/study-tips.html">Study Tips</a></li>
-            <li><a class="footer-link" href="./pages/about.html">About &amp; How it Works</a></li>
           </ul>
         </div>
 
-        <!-- Legal & Guidelines Column -->
         <div class="footer-col">
-          <span class="footer-col-title">Trust &amp; Policies</span>
+          <span class="footer-col-title">Students</span>
           <ul class="footer-links">
+            <li><a class="footer-link" href="./pages/book-session.html">Book a Session</a></li>
+            <li><a class="footer-link" href="./pages/mock-exams.html">Practice &amp; Mock Exams</a></li>
+            <li><a class="footer-link" href="./pages/study-resources.html">Study Resources Library</a></li>
+            <li><a class="footer-link" href="./pages/ask-question.html">Ask a Question</a></li>
+            <li><a class="footer-link" href="./pages/dashboard.html">Student Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">Tutors</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="./pages/tutor-profile.html">Tutor Profiles</a></li>
+            <li><a class="footer-link" href="./pages/become_tutor.html">Become a Tutor</a></li>
+            <li><a class="footer-link" href="./pages/tutor-dashboard.html">Tutor Dashboard</a></li>
+            <li><a class="footer-link" href="./pages/auth.html">Sign Up &amp; Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">Help &amp; Policies</span>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="./pages/about.html">About &amp; How It Works</a></li>
+            <li><a class="footer-link" href="./pages/help-center.html">Help Center</a></li>
             <li><a class="footer-link" href="./pages/terms.html">Terms of Service</a></li>
             <li><a class="footer-link" href="./pages/terms.html?tab=privacy">Privacy Policy</a></li>
             <li><a class="footer-link" href="./pages/terms.html?tab=community">Student Guidelines</a></li>
-            <li><a class="footer-link" href="./pages/help-center.html">Help Center</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>
-          © 2026 FASTutor. Built for the FAST-NUCES student community. Not affiliated with FAST-NUCES administration.
-        </span>
+        <span>© 2026 FASTutor. Built for the FAST-NUCES student community. Not affiliated with FAST-NUCES administration.</span>
         <div class="footer-legal-links">
           <a href="./pages/terms.html">Terms of Service</a>
           <span aria-hidden="true">•</span>
@@ -1154,140 +1541,9 @@
         </div>
       </form>
     </div>
-
-    <!-- 2. Apply as a Tutor Modal -->
-    <div
-      class="modal-dialog"
-      id="apply-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="apply-modal-title"
-      hidden
-    >
-      <div class="modal-header">
-        <div>
-          <span class="modal-eyebrow">Senior Verification</span>
-          <h3 class="modal-title" id="apply-modal-title">Apply to Become a FASTutor</h3>
-        </div>
-        <button class="modal-close-btn" data-close-modal type="button" aria-label="Close modal">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-
-      <form class="modal-form" id="apply-form" novalidate>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label" for="apply-name">Full Name</label>
-            <input class="form-control" id="apply-name" type="text" placeholder="e.g. Afraz Hassan" required />
-            <span class="form-error" id="apply-name-error" hidden></span>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="apply-email">Official Nu-Email</label>
-            <input class="form-control" id="apply-email" type="email" placeholder="i22xxxx@nu.edu.pk" required />
-            <span class="form-error" id="apply-email-error" hidden></span>
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label" for="apply-campus">FAST Campus</label>
-            <select class="form-control" id="apply-campus">
-              <option value="Islamabad">Islamabad (H-11/4)</option>
-              <option value="Lahore">Lahore (Faisal Town)</option>
-              <option value="Karachi">Karachi (Shah Latif &amp; City)</option>
-              <option value="Peshawar">Peshawar (Hayatabad)</option>
-              <option value="Chiniot-Faisalabad">Chiniot-Faisalabad</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="apply-cgpa">Current CGPA (Min 3.20)</label>
-            <input
-              class="form-control"
-              id="apply-cgpa"
-              type="number"
-              step="0.01"
-              min="2.00"
-              max="4.00"
-              placeholder="e.g. 3.65"
-              required
-            />
-            <span class="form-error" id="apply-cgpa-error" hidden></span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="apply-courses">Target Courses (With Grade A or A-)</label>
-          <input
-            class="form-control"
-            id="apply-courses"
-            type="text"
-            placeholder="e.g. CS-2001 Data Structures (A+), CS-1002 PF (A)"
-            required
-          />
-          <span class="form-error" id="apply-courses-error" hidden></span>
-        </div>
-
-        <div class="form-feedback form-feedback--success" id="apply-success" hidden></div>
-
-        <div class="modal-footer">
-          <button class="btn btn-secondary btn-md" data-close-modal type="button">Cancel</button>
-          <button class="btn btn-primary btn-md" type="submit">Submit Transcript Application</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- 3. Auth Modal (Log in / Get Started) -->
-    <div
-      class="modal-dialog"
-      id="auth-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="auth-modal-title"
-      hidden
-    >
-      <div class="modal-header">
-        <div>
-          <span class="modal-eyebrow">FAST-NUCES Portal</span>
-          <h3 class="modal-title" id="auth-modal-title">Welcome back, FASTian</h3>
-        </div>
-        <button class="modal-close-btn" data-close-modal type="button" aria-label="Close modal">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-
-      <div class="auth-tabs" role="tablist">
-        <button class="auth-tab is-active" data-auth-tab="login" type="button">Log in</button>
-        <button class="auth-tab" data-auth-tab="signup" type="button">Create Student Account</button>
-      </div>
-
-      <form class="modal-form" id="auth-form" novalidate>
-        <div class="form-group" id="auth-name-group" hidden>
-          <label class="form-label" for="auth-name">Full Name</label>
-          <input class="form-control" id="auth-name" type="text" placeholder="Your full name" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="auth-email">NU-ID Email Address</label>
-          <input class="form-control" id="auth-email" type="email" placeholder="rollno@nu.edu.pk" required />
-          <span class="form-error" id="auth-email-error" hidden></span>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="auth-password">Password</label>
-          <input class="form-control" id="auth-password" type="password" placeholder="••••••••" required />
-          <span class="form-error" id="auth-password-error" hidden></span>
-        </div>
-
-        <div class="form-feedback form-feedback--success" id="auth-success" hidden></div>
-
-        <div class="modal-footer">
-          <button class="btn btn-secondary btn-md" data-close-modal type="button">Close</button>
-          <button class="btn btn-primary btn-md" id="auth-submit-btn" type="submit">Log in to FASTutor</button>
-        </div>
-      </form>
-    </div>
   </div>
 
+  <script src="./js/nav.js"></script>
   <script src="./js/script.js"></script>
 </body>
 </html>

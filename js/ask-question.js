@@ -447,7 +447,7 @@
         modalBackdrop.hidden = false;
     });
 
-    // Confirmation Modal & Mobile Menu Handlers
+    // Confirmation Modal Handler
     function closeModal() {
         modalBackdrop.hidden = true;
     }
@@ -458,58 +458,16 @@
         if (e.target === modalBackdrop) closeModal();
     });
 
-    const mobileToggle = document.getElementById('mobile-menu-toggle');
-    const mobileDrawer = document.getElementById('mobile-nav-drawer');
-    const mobileIcon = document.getElementById('mobile-menu-icon');
-
-    if (mobileToggle && mobileDrawer) {
-        mobileToggle.addEventListener('click', () => {
-            const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-            mobileToggle.setAttribute('aria-expanded', String(!isExpanded));
-            mobileDrawer.hidden = isExpanded;
-            if (mobileIcon) mobileIcon.textContent = isExpanded ? 'menu' : 'close';
-        });
-    }
-
-    // Sync Navbar Logged-In Session if user logged in on auth.html
+    // Prefill author field if user logged in on auth.html
     try {
         const sessionRaw = localStorage.getItem('fastutor_current_user') || localStorage.getItem('fastutor_session');
         if (sessionRaw) {
             const user = JSON.parse(sessionRaw);
             const displayName = user.name || user.fullName || user.email || 'Student';
-            const roleLabel = user.role || 'Student';
-
-            const guestNav = document.getElementById('nav-guest-actions');
-            const userNav = document.getElementById('nav-user-actions');
-            const mobileGuest = document.getElementById('mobile-guest-actions');
-            const mobileUser = document.getElementById('mobile-user-actions');
-
-            if (guestNav && userNav) {
-                guestNav.hidden = true;
-                userNav.hidden = false;
-                document.getElementById('nav-user-name').textContent = displayName;
-                document.getElementById('nav-user-role').textContent = roleLabel;
-                document.getElementById('nav-user-avatar').textContent = displayName.charAt(0).toUpperCase();
-            }
-            if (mobileGuest && mobileUser) {
-                mobileGuest.hidden = true;
-                mobileUser.hidden = false;
-                document.getElementById('mobile-user-name').textContent = displayName;
-                document.getElementById('mobile-user-role').textContent = roleLabel;
-            }
-
             const authorField = document.getElementById('qa-author');
             if (authorField && !authorField.value) {
                 authorField.value = displayName;
             }
-
-            const handleLogout = () => {
-                localStorage.removeItem('fastutor_current_user');
-                localStorage.removeItem('fastutor_session');
-                window.location.reload();
-            };
-            document.getElementById('nav-logout-btn')?.addEventListener('click', handleLogout);
-            document.getElementById('mobile-logout-btn')?.addEventListener('click', handleLogout);
         }
     } catch (e) {
         // Ignore session parse errors

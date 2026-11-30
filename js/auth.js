@@ -12,70 +12,8 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     /* ----------------------------------------------------------------------
-       1. Sticky Header Elevation & Mobile Navigation Menu
+       2. localStorage Helpers & Session Rendering
        ---------------------------------------------------------------------- */
-    const siteHeader = document.getElementById("site-header");
-    const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
-    const mobileMenuIcon = document.getElementById("mobile-menu-icon");
-    const mobileNavDrawer = document.getElementById("mobile-nav-drawer");
-
-    const updateHeaderScroll = () => {
-      if (!siteHeader) return;
-      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
-    };
-
-    window.addEventListener("scroll", updateHeaderScroll, { passive: true });
-    updateHeaderScroll();
-
-    const setMobileMenuOpen = (isOpen) => {
-      if (!mobileMenuToggle || !mobileNavDrawer || !mobileMenuIcon) return;
-      mobileNavDrawer.hidden = !isOpen;
-      mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
-      mobileMenuIcon.textContent = isOpen ? "close" : "menu";
-    };
-
-    if (mobileMenuToggle) {
-      mobileMenuToggle.addEventListener("click", () => {
-        const currentlyOpen = !mobileNavDrawer.hidden;
-        setMobileMenuOpen(!currentlyOpen);
-      });
-    }
-
-    if (mobileNavDrawer) {
-      mobileNavDrawer.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => setMobileMenuOpen(false));
-      });
-    }
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mobileNavDrawer && !mobileNavDrawer.hidden) {
-        setMobileMenuOpen(false);
-        if (mobileMenuToggle) mobileMenuToggle.focus();
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth >= 1024 && mobileNavDrawer && !mobileNavDrawer.hidden) {
-        setMobileMenuOpen(false);
-      }
-    });
-
-    /* ----------------------------------------------------------------------
-       2. localStorage Helpers & Navbar Session Rendering
-       ---------------------------------------------------------------------- */
-    const navGuestActions = document.getElementById("nav-guest-actions");
-    const navUserActions = document.getElementById("nav-user-actions");
-    const navUserAvatar = document.getElementById("nav-user-avatar");
-    const navUserName = document.getElementById("nav-user-name");
-    const navUserRole = document.getElementById("nav-user-role");
-    const navLogoutBtn = document.getElementById("nav-logout-btn");
-
-    const mobileGuestActions = document.getElementById("mobile-guest-actions");
-    const mobileUserActions = document.getElementById("mobile-user-actions");
-    const mobileUserName = document.getElementById("mobile-user-name");
-    const mobileUserRole = document.getElementById("mobile-user-role");
-    const mobileLogoutBtn = document.getElementById("mobile-logout-btn");
-
     const activeSessionBox = document.getElementById("active-session-box");
     const cardSessionAvatar = document.getElementById("card-session-avatar");
     const cardSessionName = document.getElementById("card-session-name");
@@ -153,27 +91,13 @@
       const session = readSession();
       const isLoggedIn = Boolean(session && session.name);
 
-      if (navGuestActions) navGuestActions.hidden = isLoggedIn;
-      if (navUserActions) navUserActions.hidden = !isLoggedIn;
-      if (mobileGuestActions) mobileGuestActions.hidden = isLoggedIn;
-      if (mobileUserActions) mobileUserActions.hidden = !isLoggedIn;
+      window.FASTutorNav?.syncSession();
       if (activeSessionBox) activeSessionBox.hidden = !isLoggedIn;
 
       if (!isLoggedIn) return;
 
       const roleLabel = session.role === "tutor" ? "Tutor" : "Student";
       const initials = getInitials(session.name);
-
-      if (navUserAvatar) navUserAvatar.textContent = initials;
-      if (navUserName) navUserName.textContent = session.name;
-      if (navUserRole) navUserRole.textContent = roleLabel;
-
-      if (mobileUserName) mobileUserName.textContent = session.name;
-      if (mobileUserRole) {
-        mobileUserRole.textContent =
-          (session.role === "tutor" ? "Verified Senior Tutor" : "Verified FAST Student") +
-          (session.campus ? ` • ${session.campus}` : "");
-      }
 
       if (cardSessionAvatar) cardSessionAvatar.textContent = initials;
       if (cardSessionName) cardSessionName.textContent = session.name;
@@ -268,7 +192,7 @@
     document.querySelectorAll("[data-switch-tab]").forEach((trigger) => {
       trigger.addEventListener("click", (event) => {
         event.preventDefault();
-        setMobileMenuOpen(false);
+        window.FASTutorNav?.closeMenu();
         activateTab(trigger.dataset.switchTab);
       });
     });
@@ -292,13 +216,15 @@
     const handleLogout = () => {
       clearSession();
       renderSessionUI();
-      setMobileMenuOpen(false);
+      window.FASTutorNav?.closeMenu();
       showBanner("info", "You have logged out of your FASTutor session.");
     };
 
-    if (navLogoutBtn) navLogoutBtn.addEventListener("click", handleLogout);
-    if (mobileLogoutBtn) mobileLogoutBtn.addEventListener("click", handleLogout);
     if (cardLogoutBtn) cardLogoutBtn.addEventListener("click", handleLogout);
+    document.addEventListener("fastutor:nav-logout", () => {
+      renderSessionUI();
+      showBanner("info", "You have logged out of your FASTutor session.");
+    });
 
     /* ----------------------------------------------------------------------
        4. Password Visibility Toggles & Recovery Drawers
