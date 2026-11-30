@@ -83,10 +83,10 @@ The header, navigation bar and footer are shared by every page (`css/style.css` 
 | Afraz Hassan | 26I-3182 | Home, About & How it Works, Help Center | Course search and campus filters, course-card filtering, role toggle, FAQ accordion, booking wizard, tutor application form, log in form, accessible modals and mobile menu, About tabs and verification checklist, Help Center search, FAQ tabs and contact form |
 | Kashan Shah | 26I-3027 | Study Tips, Terms & Policies, 404 Not Found | Article filter and search, article reader modal, newsletter form, policy tabs with deep links, custom 404 page |
 | Amna Arshad | 26I-3032 | Login & Sign Up, Book a Session, Ask a Question | Login/Sign Up tab switcher with `?mode=` URL support, real-time client-side form validation, password visibility toggle, Student/Tutor role selector, `localStorage` user session persistence, tutor directory search and subject/format filters, dynamic session fee calculator, booking slot form with confirmation summary and saved bookings list, interactive Q&A composer form, course tag filters, keyword search, Newest/Most Upvoted sort toggle, upvote counter toggle, inline reply threads, and `localStorage` Q&A board persistence |
+| Muhammad Ahmad | 26I-3040 | Student Dashboard, Practice & Mock Exam, Exam Rush | Dashboard, mock exams functionality, and exam specific features |
+| Muhammad Ahmad Fawad | 26I-3266 | Tutor Dashboard, Study Resources & Library, Group Sessions & Workshop | Dashboard for students with different features, resources and group session features |
+| Sana Muneer | 26I-3284 | Become a Tutor, Find Tutors, and Tutor Profiles | Dashboard for students with different features, resources and group session features |
 
-| [TODO: full name] | [TODO] | [TODO] | [TODO] |
-
-<!-- Add a sixth row if the group has 6 members. -->
 
 ## Built With
 
