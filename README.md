@@ -31,6 +31,18 @@ Theme #30: Tutor finder (Education)
 | Login & Sign Up | `pages/auth.html` | Amna Arhsad (26I-3032) |
 | Book a Session | `pages/book-session.html` | Amna Arshad (26I-3032) |
 | Ask a Question (Q&A Board) | `pages/ask-question.html` | Amna Arshad (26I-3032) |
+| Tutor application form with personal, contact, academic and teaching details | Forms & Input | Become a Tutor | Sana Muneer |
+| Subject, qualification, experience and teaching grades dropdowns | Forms & Input | Become a Tutor | Sana Muneer |
+| Academic proof document upload and hourly rate input | Forms & Input | Become a Tutor | Sana Muneer |
+| Tutor application form validation | Interaction | Become a Tutor | Sana Muneer |
+| Tutor search bar for finding suitable tutors | Data & Display | Find Tutor | Sana Muneer |
+| Tutor filtering panel with multiple filter options | Interaction | Find Tutor | Sana Muneer |
+| Tutor profile cards displaying tutor information | Data & Display | Find Tutor | Sana Muneer |
+| Search and filter-based tutor discovery | Interaction | Find Tutor | Sana Muneer |
+| Detailed tutor profile displaying personal and academic information | Data & Display | Tutor Profile | Sana Muneer |
+| Tutor profile card with organized information sections | Data & Display | Tutor Profile | Sana Muneer |
+| Breadcrumb navigation for returning to tutor listings | Navigation | Tutor Profile | Sana Muneer |
+| Responsive layouts for tutor browsing and profile pages | Responsive & Accessible | Find Tutor, Tutor Profile | Sana Muneer |
 | [TODO: pages of the remaining members] | | |
 
 The header, navigation bar and footer are shared by every page (`css/style.css` and `js/script.js`).
