@@ -34,7 +34,11 @@ Theme #30: Tutor finder (Education)
 | Become a tutor | `pages/become_tutor.html` |Sana Muneer (26I-3284) |
 | Find tutor | `pages/find-tutor.html` | Sana Muneer (26I-3284) |
 | Tutor profile | `pages/tutor-profile.html` | Sana Muneer (26I-3284) |
-| [TODO: pages of the remaining members] | | |
+| Tutor Dashboard | `pages/tutor-dashboard.html` | Muhammad Ahmad Fawad (26I-3266) |
+| Study Resources & Library | `pages/study-resources.html` | Muhammad Ahmad Fawad (26I-3266) |
+| Group Sessions & Workshops | `pages/group-sessions.html` | Muhammad Ahmad Fawad (26I-3266) |
+rest to do
+
 
 The header, navigation bar and footer are shared by every page (`css/style.css` and `js/script.js`).
 
@@ -89,6 +93,24 @@ The header, navigation bar and footer are shared by every page (`css/style.css` 
 | Tutor profile card with organized information sections | Data & Display | Tutor Profile | Sana Muneer |
 | Breadcrumb navigation for returning to tutor listings | Navigation | Tutor Profile | Sana Muneer |
 | Responsive layouts for tutor browsing and profile pages | Responsive & Accessible | Find Tutor, Tutor Profile | Sana Muneer |
+| New session requests with Accept / Decline buttons and a live request counter | Interaction | Tutor Dashboard | Muhammad Ahmad Fawad
+| Decline confirmation popup with an optional reason | Forms & Input | Tutor Dashboard | Muhammad Ahmad Fawad
+| Profile completion bar that updates from a "Complete profile" checklist popup | Interaction | Tutor Dashboard | Muhammad Ahmad Fawad
+| Weekly availability editor with an "Unsaved changes" hint and Save button | Forms & Input | Tutor Dashboard | Muhammad Ahmad Fawad
+| Today's schedule with an upcoming sessions summary | Data & Display | Tutor Dashboard | Muhammad Ahmad Fawad
+| Earnings summary cards and payout history | Data & Display | Tutor Dashboard | Muhammad Ahmad Fawad
+| Reviews list with a rating badge and "See all reviews" expander | Data & Display | Tutor Dashboard | Muhammad Ahmad Fawad
+| Sidebar navigation that jumps to each dashboard section and marks the active one | Navigation | Tutor Dashboard | Muhammad Ahmad Fawad
+| Mobile menu and keyboard-accessible popups (Esc closes) | Responsive & Accessible | Tutor Dashboard | Muhammad Ahmad Fawad
+| Resource search with course, topic and type filters | Data & Display | Study Resources & Library | Muhammad Ahmad Fawad
+| Resource cards with uploader name, rating and file type | Data & Display | Study Resources & Library | Muhammad Ahmad Fawad
+| Preview popup and download button for each resource | interaction | Study Resources & Library | Muhammad Ahmad Fawad
+| Tutor upload form with validation | Forms & Input | Study Resources & Library | Muhammad Ahmad Fawad
+| Report form for inappropriate content | Forms & Input | Study Resources & Library | Muhammad Ahmad Fawad
+| Session search, sort and filters (course, type, mode, max price) | Data & Display | Group Sessions & Workshops | Muhammad Ahmad Fawad
+| Seat-count progress bar with Join session, and waitlist when full | Interaction | Group Sessions & Workshops | Muhammad Ahmad Fawad
+| Session details popup with attendees | Interaction | Group Sessions & Workshops | Muhammad Ahmad Fawad
+| "Host a session" form for tutors | Forms & Input | Group Sessions & Workshops | Muhammad Ahmad Fawad
 | [TODO: features of the remaining members] | | | |
 
 ## Contribution Table
@@ -101,6 +123,7 @@ The header, navigation bar and footer are shared by every page (`css/style.css` 
 | Muhammad Ahmad | 26I-3040 | Student Dashboard, Practice & Mock Exam, Exam Rush | Dashboard, mock exams functionality, and exam specific features |
 | Muhammad Ahmad Fawad | 26I-3266 | Tutor Dashboard, Study Resources & Library, Group Sessions & Workshop | Dashboard for students with different features, resources and group session features |
 | Sana Muneer | 26I-3284 | Become a Tutor, Find Tutors, and Tutor Profiles | Dashboard for students with different features, resources and group session features |
+| Muhammad Ahmad Fawad | 26I-3266 | Tutor Dashboard, Study Resources & Library, Group Sessions & Workshops | Session request accept/decline with reason, profile completion tracker, availability editor, earnings and payout history, reviews, resource browsing with course/topic/type filters, preview, upload and report forms, group session filters and seat tracking, join/waitlist and host-a-session form |
 
 
 ## Built With
